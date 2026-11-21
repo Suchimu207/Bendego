@@ -137,6 +137,7 @@ public class Monsters {
 	private int statusArmor;
 	private int provocationRate;
 	private double damageBonus;
+	private int damageReflection;
 	private int[] traçosIds;
 	
 	private Classes classeAtual;
@@ -206,6 +207,7 @@ public class Monsters {
 			
 			this.escudoAtual = 0;
 			this.damageBonus = 1.0;
+			this.damageReflection = 0;
 			
 			this.traçosIds = traçosIds;
 			
@@ -239,6 +241,7 @@ public class Monsters {
 	   this.barraEspecialMaximo = monstroRequerido.getBarraEspecialMaximo();
 	   this.escudoAtual = monstroRequerido.getEscudoAtual();
 	   this.damageBonus = monstroRequerido.getDamageBonus();
+	   this.damageReflection = monstroRequerido.getDamageReflection();
 	   this.provocationRate = monstroRequerido.getProvocationRate();
 	   
 	   this.traçosIds = monstroRequerido.getTracosIds();	   
@@ -599,12 +602,21 @@ public class Monsters {
 		this.escudoAtual = 0;
 	}
 	
+	public void zerarBônus(){
+		this.setDamageBonus(0);
+		this.setDamageReflection(0);
+	}
+	
 	public int getEscudoAtual(){
 		return escudoAtual;
 	}
 	
 	public double getDamageBonus(){
 		return damageBonus;
+	}
+	
+	public int getDamageReflection(){
+		return damageReflection;
 	}
 	
 	public int getVidaAtualCombate(){
@@ -635,6 +647,11 @@ public class Monsters {
 	public void setDamageBonus(double damageBonus){
 		if (damageBonus <= 0.0) damageBonus = 1.0;
 		this.damageBonus = damageBonus;
+	}
+	
+	public void setDamageReflection(int damageReflection){
+		if (damageReflection < 0) damageReflection = 0;
+		this.damageReflection = damageReflection;
 	}
 	
 	public void setVidaAtualCombate(int vidaAtualCombate){

@@ -124,10 +124,8 @@
         "chance": 0
       },
       {
-        "efeito": "REMOVE_CONTINUOUS_DAMAGE",
-        "alvo": -1,
-        "valor": 0,
-        "chance": 0
+        "efeito": "REMOVE_DOT",
+        "alvo": -1
       }
     ],
     "poder": 0,
@@ -521,7 +519,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": -1,
-		"valor": 40,
+		"valor": 45,
 		"chance": 0,
 		"turnos": 0
     }
@@ -585,7 +583,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": -1,
-		"valor": 30,
+		"valor": 35,
 		"chance": 0,
 		"turnos": 0
     },
@@ -631,7 +629,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": 4,
-		"valor": 20,
+		"valor": 30,
 		"chance": 0,
 		"turnos": 0
     }
@@ -651,7 +649,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": -1,
-		"valor": 30,
+		"valor": 35,
 		"chance": 0,
 		"turnos": 0
     }
@@ -992,7 +990,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": -1,
-		"valor": 30,
+		"valor": 35,
 		"chance": 0
     }
 	],
@@ -1551,7 +1549,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": 4,
-		"valor": 30,
+		"valor": 35,
 		"chance": 0,
 		"turnos": 0
     }
@@ -1853,7 +1851,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": 1,
-		"valor": 10,
+		"valor": 15,
 		"chance": 0,
 		"turnos": 0
     }
@@ -2116,7 +2114,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": -1,
-		"valor": 35,
+		"valor": 45,
 		"chance": 0,
 		"turnos": 0
     }
@@ -2236,10 +2234,8 @@
     "alvo": "USUARIO",
     "efeitos": [
 	{
-        "efeito": "REMOVE_NEGATIVE_STATUS",
-        "alvo": -1,
-        "valor": 0,
-        "chance": 0
+        "efeito": "REMOVE_DOT",
+        "alvo": -1
     },
     {
         "efeito": "HEALING",
@@ -2445,7 +2441,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": -1,
-		"valor": 25,
+		"valor": 30,
 		"chance": 0,
 		"turnos": 0
     },
@@ -2512,7 +2508,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": -1,
-		"valor": 35,
+		"valor": 40,
 		"chance": 0,
 		"turnos": 0
     }
@@ -2659,8 +2655,8 @@
   {
     "id": 150,
     "nome": "Nuclear Heat",
-    "elemento": "FOGO",
-    "tipo": "OFENSIVA",
+	"elemento": "FOGO",
+	"tipo": "OFENSIVA",
     "alvo": "INIMIGO_UNICO",
     "efeitos": [
 	{
@@ -3024,7 +3020,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": -1,
-		"valor": 25,
+		"valor": 30,
 		"chance": 0
     },
 	{
@@ -3036,8 +3032,8 @@
 	],
     "poder": 0,
     "precisaoBase": 0,
-    "estamina": 40,
-    "recarga": 2
+    "estamina": 35,
+    "recarga": 1
   },
   {
     "id": 170,
@@ -3201,7 +3197,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": -1,
-		"valor": 35,
+		"valor": 40,
 		"chance": 0
     }
 	],
@@ -3256,7 +3252,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": -1,
-		"valor": 40,
+		"valor": 45,
 		"chance": 0
     },
 	{
@@ -3369,7 +3365,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": -1,
-		"valor": 40,
+		"valor": 45,
 		"chance": 0
     }
 	],
@@ -3750,7 +3746,7 @@
 	{
 		"efeito": "APPLY_SHIELD",
 		"alvo": -1,
-		"valor": 50,
+		"valor": 60,
 		"chance": 0,
 		"turnos": 0
     },
@@ -4106,7 +4102,7 @@
 		"alvo": -1,
 		"valor": 33,
 		"chance": 100,
-		"turnos": 1
+		"turnos": 2
     }
 	],
     "poder": 0,
@@ -4363,5 +4359,301 @@
     "precisaoBase": 0,
     "estamina": 0,
     "recarga": 0
+  },
+  {
+    "id": 237,
+    "nome": "Living Forge",
+    "elemento": "METAL",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_UNICO",
+    "efeitos": [
+	{
+		"efeito": "APPLY_STATUS",
+		"alvo": -1,
+		"valor": 14,
+		"chance": 100,
+		"turnos": 3
+    },
+	{
+		"efeito": "APPLY_STATUS",
+		"alvo": -1,
+		"valor": 17,
+		"chance": 100,
+		"turnos": 3
+    }
+	],
+    "poder": 25,
+    "precisaoBase": 100,
+    "estamina": 40,
+    "recarga": 1
+  },
+  {
+    "id": 238,
+    "nome": "Temper",
+    "elemento": "FOGO",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_UNICO",
+    "efeitos": [
+	{
+		"efeito": "APPLY_STATUS",
+		"alvo": -1,
+		"valor": 14,
+		"chance": 100,
+		"turnos": 3
+    }
+	],
+    "poder": 35,
+    "precisaoBase": 100,
+    "estamina": 20,
+    "recarga": 1
+  },
+  {
+    "id": 239,
+    "nome": "Black Rage",
+    "elemento": "METAL",
+    "tipo": "DEFENSIVA",
+    "alvo": "ALIADO_UNICO",
+    "efeitos": [
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 28,
+        "chance": 100,
+		"turnos": 2
+    }
+	],
+    "poder": 0,
+    "precisaoBase": 0,
+    "estamina": 30,
+    "recarga": 3
+  },
+  {
+    "id": 240,
+    "nome": "Impaling Strike",
+    "elemento": "METAL",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_UNICO",
+    "efeitos": [
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 4,
+        "chance": 100,
+		"turnos": 1
+    }
+	],
+    "poder": 40,
+    "precisaoBase": 95,
+    "estamina": 35,
+    "recarga": 0
+  },
+  {
+    "id": 241,
+    "nome": "Edged State",
+    "elemento": "METAL",
+    "tipo": "DEFENSIVA",
+    "alvo": "USUARIO",
+    "efeitos": [
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 8,
+        "chance": 100,
+		"turnos": 3
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 35,
+        "chance": 100,
+		"turnos": 2
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 11,
+        "chance": 100,
+		"turnos": 1
+    }
+	],
+    "poder": 0,
+    "precisaoBase": 0,
+    "estamina": 30,
+    "recarga": 4
+  },
+  {
+    "id": 242,
+    "nome": "Massive Crystallization",
+    "elemento": "METAL",
+    "tipo": "ESPECIAL",
+    "alvo": "INIMIGO_AREA",
+    "efeitos": [
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 17,
+        "chance": 100,
+		"turnos": 3
+    }
+	],
+    "poder": 60,
+    "precisaoBase": 0,
+    "estamina": 0,
+    "recarga": 0
+  },
+  {
+    "id": 243,
+    "nome": "Late-season rain",
+    "elemento": "AGUA",
+    "tipo": "DEFENSIVA",
+    "alvo": "ALIADO_AREA",
+    "efeitos": [
+	{
+        "efeito": "HEALING",
+        "alvo": -1,
+        "valor": 35,
+        "chance": 0
+    },
+	],
+    "poder": 0,
+    "precisaoBase": 0,
+    "estamina": 30,
+    "recarga": 2
+  },
+  {
+    "id": 244,
+    "nome": "Torrential rain",
+    "elemento": "AGUA",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_AREA",
+    "efeitos": [
+	{
+        "efeito": "HEALING",
+        "alvo": 1,
+        "valor": 20,
+        "chance": 0
+    },
+	],
+    "poder": 30,
+    "precisaoBase": 100,
+    "estamina": 35,
+    "recarga": 2
+  },
+  {
+    "id": 245,
+    "nome": "Wrath of Dryad",
+    "elemento": "NATUREZA",
+    "tipo": "ESPECIAL",
+    "alvo": "USUARIO",
+    "efeitos": [
+	{
+        "efeito": "HEALING",
+        "alvo": -1,
+        "valor": 50,
+        "chance": 0
+    },
+	{
+        "efeito": "REMOVE_DOT",
+        "alvo": -1
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 36,
+        "chance": 100,
+		"turnos": 1
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 11,
+        "chance": 100,
+		"turnos": 1
+    }
+	],
+    "poder": 0,
+    "precisaoBase": 0,
+    "estamina": 0,
+    "recarga": 0
+  },
+  {
+    "id": 246,
+    "nome": "Ancient Seed",
+    "elemento": "NATUREZA",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_AREA",
+    "efeitos": [
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": 4,
+        "valor": 34,
+        "chance": 100,
+		"turnos": 3
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": 4,
+        "valor": 11,
+        "chance": 100,
+		"turnos": 1
+    }
+	],
+    "poder": 20,
+    "precisaoBase": 100,
+    "estamina": 10,
+    "recarga": 1
+  },
+  {
+    "id": 247,
+    "nome": "Nature´s Strike",
+    "elemento": "NATUREZA",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_UNICO",
+    "efeitos": [
+	{
+        "efeito": "HEALING",
+        "alvo": -1,
+        "valor": 25,
+        "chance": 0
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 37,
+        "chance": 100,
+		"turnos": 3
+    }
+	],
+    "poder": 45,
+    "precisaoBase": 100,
+    "estamina": 25,
+    "recarga": 1
+  },
+  {
+    "id": 248,
+    "nome": "Deadly Thorns",
+    "elemento": "NATUREZA",
+    "tipo": "DEFENSIVA",
+    "alvo": "USUARIO",
+    "efeitos": [
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 35,
+        "chance": 100,
+		"turnos": 2
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 11,
+        "chance": 100,
+		"turnos": 1
+    }
+	],
+    "poder": 0,
+    "precisaoBase": 0,
+    "estamina": 30,
+    "recarga": 2
   }
 ]

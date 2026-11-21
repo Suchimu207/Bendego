@@ -200,6 +200,7 @@ public class BattleCommand implements Command {
 		System.out.println("Status Armor: " + monstro.getStatusArmor());
 		System.out.println("Provocation Rate: " + monstro.getProvocationRate());
 		System.out.println("Damage Bonus: " + monstro.getDamageBonus());
+		System.out.println("Damage Reflection: " + monstro.getDamageReflection());
 	}
 	
     //===

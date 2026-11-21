@@ -3,16 +3,17 @@ package main.inventory;
 import static main.Terminal.mudarEstado;
 
 import bestiary.Monsters;
+import bestiary.Skills;
+
+import main.Terminal;
 import main.Shop;
+
 import manager.MonstersManager;
 import manager.MonstersDescriptionManager;
-import bestiary.Skills;
 
 import util.GameState;
 import util.Grapchics;
 import util.Input;
-
-import world.Maps;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -233,7 +234,7 @@ public final class Inventory implements GameState{
 	private void teclaInventário(){
 		if (subEstadoAtual == null){
 			subEstadoAtual = null;
-			mudarEstado(new Maps());
+			mudarEstado(Terminal.getEstadoAnterior());
 		}else if (subEstadoAtual == SubEstadosInventário.DETALHES){
 			subEstadoAtual = null;
 		}else if (subEstadoAtual == SubEstadosInventário.HABILIDADES){

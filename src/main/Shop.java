@@ -4,7 +4,9 @@ import static main.Terminal.mudarEstado;
 
 import bestiary.Monsters;
 import bestiary.Skills;
+
 import main.inventory.Inventory;
+
 import manager.MonstersManager;
 import manager.SkillsManager;
 
@@ -88,7 +90,7 @@ public final class Shop implements GameState{
 	
 	private static SubEstadosLoja subEstadoAtual = null;
 	
-	private static final int MAX_MONSTERS_PAG = 30;
+	private static final int MAX_MONSTERS_PAG = 28;
 	
 	private static final int[] ITEMS_PRICES = {150, 350, 500, 1200, 3000};
 	
@@ -246,7 +248,8 @@ public final class Shop implements GameState{
 	
 	private void teclaInventário(){
 		if (subEstadoAtual == null){
-			mudarEstado(new Maps());
+			Terminal.setEstadoAnterior(this);
+			Terminal.mudarEstado(new Inventory());
 		}else if (subEstadoAtual == SubEstadosLoja.DETALHES){
 			subEstadoAtual = null;
 		}else if (subEstadoAtual == SubEstadosLoja.RECIBO){
@@ -274,6 +277,8 @@ public final class Shop implements GameState{
 			Shop.limparCarrinho();
 			subEstadoAtual = null;
 			mudarEstado(new Maps());
+		}else if (subEstadoAtual == null){
+			Terminal.mudarEstado(new Maps());
 		}
 	}
 	
@@ -284,7 +289,7 @@ public final class Shop implements GameState{
 		tamanhoLoja = estoqueFiltrado.size();
         inicioLista = (paginaAtual - 1) * MAX_MONSTERS_PAG;
         fimLista = Math.min(inicioLista + MAX_MONSTERS_PAG, tamanhoLoja);
-		totalPaginas = Math.max(1, (int) Math.ceil(tamanhoLoja / 30.0));
+		totalPaginas = Math.max(1, (int) Math.ceil(tamanhoLoja / 28.0));
 		
 		if (Input.getCursorY() < inicioLista) Input.setCursorY(fimLista);
 		if (Input.getCursorY() >= fimLista) Input.setCursorY(inicioLista);
@@ -458,7 +463,8 @@ public final class Shop implements GameState{
 		if (isLongeDoCaixa){
 			Grapchics.desenhaTTF("E: Voltar", 0, linhaItem++, Grapchics.PRETO_CLARO);
 		}else{
-			Grapchics.desenhaTTF("E: Sair", 0, linhaItem++, Grapchics.PRETO_CLARO);
+			Grapchics.desenhaTTF("ESC: Sair", 0, linhaItem++, Grapchics.PRETO_CLARO);
+			Grapchics.desenhaTTF("E: Abrir inventário", 0, linhaItem++, Grapchics.PRETO_CLARO);
 		}
 		
         if (carrinho != null && carrinho.size() >= 1){

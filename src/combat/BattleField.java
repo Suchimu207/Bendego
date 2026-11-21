@@ -107,8 +107,10 @@ public final class BattleField {
 	
 	private String mensagemTurnoInimigo = null;
 	private String danoTurnoInimigo = null;
+	private String danoRefletidoCausado = null;
 	private String mensagemTurnoAliado = null;
 	private String danoTurnoAliado = null;
+	private String danoRefletidoRecebido = null;
 	
 	private int linhaInicial, linhaMáxima, linhaAtual = 0;
 	
@@ -166,6 +168,7 @@ public final class BattleField {
 			monstro.desativarRecargas();
 			monstro.limparStatus();
 			monstro.zerarEscudoAtual();
+			monstro.zerarBônus();
 			
 			if (this.efeitosIniciais == null || this.efeitosIniciais.size() <= 0) continue;
 			
@@ -190,6 +193,7 @@ public final class BattleField {
 			monstro.desativarRecargas();
 			monstro.limparStatus();
 			monstro.zerarEscudoAtual();
+			monstro.zerarBônus();
 		}
 		System.out.println(">>Inimigos inicializados.");
         System.out.println("");
@@ -271,8 +275,10 @@ public final class BattleField {
 			if (danoTurnoInimigo != "" && danoTurnoInimigo != null) Grapchics.desenhaTTF(danoTurnoInimigo, 0, linhaAtual++, Grapchics.BRANCO_CLARO);
 			this.resultadoAção = inimigoAI.getResultadoAção();
 			
-			if (resultadoAção != null && !resultadoAção.isAcerto()) Grapchics.desenhaTTF(">>Errou!", 0, linhaAtual++, Grapchics.BRANCO_CLARO);
-			if (resultadoAção != null && resultadoAção.isAcerto()) desenhaEfetividade();
+			if (this.resultadoAção != null && !this.resultadoAção.isAcerto()) Grapchics.desenhaTTF(">>Errou!", 0, linhaAtual++, Grapchics.BRANCO_CLARO);
+			if (this.resultadoAção != null && this.resultadoAção.isAcerto()) desenhaEfetividade();
+			if (this.resultadoAção != null && this.resultadoAção.getDanoRefletido() > 0) Grapchics.desenhaTTF(danoRefletidoCausado, 0, linhaAtual++, 
+			Grapchics.BRANCO_CLARO);
 			
 			Grapchics.desenhaTTF("[ENTER]  ", 0, linhaAtual++, Grapchics.AMARELO_CLARO);
 			Grapchics.desenhaTela("____________________", 0, linhaAtual++, Grapchics.PRETO_CLARO);
@@ -284,8 +290,10 @@ public final class BattleField {
 			desenhaHabilidadeUsadaAliado();
 			
 			if (danoTurnoAliado != "" && danoTurnoAliado != null) Grapchics.desenhaTTF(danoTurnoAliado, 0, linhaAtual++, Grapchics.BRANCO_CLARO);
-			if (resultadoAção != null && !resultadoAção.isAcerto()) Grapchics.desenhaTTF(">>Errou!", 0, linhaAtual++, Grapchics.BRANCO_CLARO);
-			if (resultadoAção != null && resultadoAção.isAcerto()) desenhaEfetividade();
+			if (this.resultadoAção != null && !this.resultadoAção.isAcerto()) Grapchics.desenhaTTF(">>Errou!", 0, linhaAtual++, Grapchics.BRANCO_CLARO);
+			if (this.resultadoAção != null && this.resultadoAção.isAcerto()) desenhaEfetividade();
+			if (this.resultadoAção != null && this.resultadoAção.getDanoRefletido() > 0) Grapchics.desenhaTTF(danoRefletidoRecebido, 0, linhaAtual++, 
+			Grapchics.BRANCO_CLARO);
 			
 			Grapchics.desenhaTTF("[ENTER]  ", 0, linhaAtual++,  Grapchics.AMARELO_CLARO);
 			Grapchics.desenhaTela("____________________", 0, linhaAtual++, Grapchics.PRETO_CLARO);
@@ -297,7 +305,12 @@ public final class BattleField {
 			Grapchics.desenhaTTF(">>", 0, linhaAtual, Grapchics.BRANCO_CLARO);
 			Grapchics.desenhaTTF("Não efetivo...", 2, linhaAtual++, Grapchics.PRETO_CLARO);
 		}else if (resultadoAção.getEfetividade() == BattleActionResult.SUPER_EFETIVO){
-			Grapchics.desenhaTTF(">>Super efetivo!", 0, linhaAtual++, Grapchics.BRANCO_CLARO);
+			String textoSuperEfetivo = "Super efetivo";
+			int tamanhoSuperEfetivo = textoSuperEfetivo.length();
+			
+			Grapchics.desenhaTTF(">>"+textoSuperEfetivo, 0, linhaAtual, Grapchics.BRANCO_CLARO);
+			Grapchics.desenhaTTF(textoSuperEfetivo, 2, linhaAtual, Grapchics.CIANO_CLARO);
+			Grapchics.desenhaTTF("!", tamanhoSuperEfetivo+2, linhaAtual++, Grapchics.BRANCO_CLARO);
 		}
 	}
 	
@@ -467,7 +480,7 @@ public final class BattleField {
 		linha = desenhaBarraVida(monstro, x, linha, corTexto);
 		
 		if (monstro.getEscudoAtual() > 0){
-			Grapchics.desenhaTela("Escudo: " + monstro.getEscudoAtual(), x, linha++, corTexto);
+			linha = desenhaBarraEscudo(monstro, x, linha, corTexto);
 		}
 		
 		desenhaBarraEstamina(monstro, x, linha, corTexto);
@@ -485,6 +498,18 @@ public final class BattleField {
 		return y + 1;
 	}
 	
+	private int desenhaBarraEscudo(Monsters monstro, int x, int y, Color corTexto){
+		int atual = monstro.getEscudoAtual();
+		int maximo = monstro.getEscudoAtual();
+		double percentual = maximo > 0 ? (double) atual / maximo : 0;
+		
+		final int LARGURA_BARRA = 6;
+		
+		Grapchics.desenhaBarra(x, y, LARGURA_BARRA, percentual, Grapchics.BRANCO_ESCUDO, Grapchics.PRETO);
+		Grapchics.desenhaTela(atual+"", x+LARGURA_BARRA, y, corTexto);
+		return y + 1;
+	}
+	
 	private void desenhaBarraEstamina(Monsters monstro, int x, int y, Color corTexto){
 		int atual = monstro.getEstaminaAtualCombate();
 		int maximo = monstro.getEstaminaAtual();
@@ -498,7 +523,7 @@ public final class BattleField {
 	
 	private Color corPorPercentualVida(double percentual){
 		if (percentual > 0.5) return Grapchics.VERDE_CLARO;
-		if (percentual > 0.25) return Grapchics.AMARELO_CLARO;
+		if (percentual > 0.25) return Grapchics.LARANJA;
 		return Grapchics.VERMELHO_CLARO;
 	}
 	
@@ -962,8 +987,8 @@ public final class BattleField {
 				
 				resultadoAção = BattleAction.executarHabilidade(usuario, monstrosAlvos, skillSelecionada, turno);
 				
-				if (!resultadoAção.isAcerto()) Audio.tocarSom("Miss", 0.1f);
-				if (resultadoAção.isAcerto() && resultadoAção.getDanoRealizado() > 0) Audio.tocarSom("Damage", 0.1f);
+				if (!this.resultadoAção.isAcerto()) Audio.tocarSom("Miss", 0.1f);
+				if (this.resultadoAção.isAcerto() && this.resultadoAção.getDanoRealizado() > 0) Audio.tocarSom("Damage", 0.1f);
 				
                 int danoRealizado = resultadoAção.getDanoRealizado();
 				String nomeMonstro = usuario.getNomeMonstro() + " usou ";
@@ -973,9 +998,14 @@ public final class BattleField {
 				String dano = null;
 				if (danoRealizado > 0) dano = ">>Causou " + danoRealizado + " de dano.";
 				
+				String danoRefletido = null; 
+				if (this.resultadoAção.getDanoRefletido() > 0){
+					danoRefletido = ">>Alvo refletiu "+this.resultadoAção.getDanoRefletido()+" de dano.";
+				}
+				
 				if (especialAtivo) especialAtivo = false;
 				selecionarAlvo = false;
-				batalha.exibirMensagemAliado(nomeMonstro, ultimaSkill, dano);
+				batalha.exibirMensagemAliado(nomeMonstro, ultimaSkill, dano, danoRefletido);
             }
         }
     }
@@ -992,7 +1022,7 @@ public final class BattleField {
 		Audio.tocarSom("Charge", 0.1f);
 		
 		String frase = usuario.getNomeMonstro()+" recarrega.";
-		batalha.exibirMensagemAliado(frase, null, null);
+		batalha.exibirMensagemAliado(frase, null, null, null);
     }
 	
 	protected void ativarEspecial(){
@@ -1154,16 +1184,18 @@ public final class BattleField {
 		}
 	}
 	
-	protected void setMensagemInimigo(String mensagem, Skills habilidadeUsada, String dano){
+	protected void setMensagemInimigo(String mensagem, Skills habilidadeUsada, String dano, String danoRefletido){
 		this.mensagemTurnoInimigo = mensagem;
 		if (dano != null) this.danoTurnoInimigo = dano;
+		if (danoRefletido != null) this.danoRefletidoCausado = danoRefletido;
 		if (habilidadeUsada != null) this.skillUsada = habilidadeUsada;
 		this.aguardandoInimigo = true;
 	}
-
-	protected void setMensagemAliado(String mensagem, Skills habilidadeUsada, String dano){
+	
+	protected void setMensagemAliado(String mensagem, Skills habilidadeUsada, String dano, String danoRefletido){
 		this.mensagemTurnoAliado = mensagem;
 		if (dano != null) this.danoTurnoAliado = dano;
+		if (danoRefletido != null) this.danoRefletidoRecebido = danoRefletido;
 		if (habilidadeUsada != null) this.skillUsada = habilidadeUsada;
 		this.aguardandoAliado = true;
 	}

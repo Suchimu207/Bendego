@@ -67,7 +67,12 @@ public final class BattleAI {
 				String dano = null;
 				if (danoRealizado > 0) dano = ">>Causou "+danoRealizado+" de dano.";
 				
-				batalha.exibirMensagemInimigo(nomeMonstro, ultimaSkill, dano);
+				String danoRefletido = null; 
+				if (this.resultadoAção.getDanoRefletido() > 0){
+					danoRefletido = ">>Alvo refletiu "+this.resultadoAção.getDanoRefletido()+" de dano.";
+				}
+				
+				batalha.exibirMensagemInimigo(nomeMonstro, ultimaSkill, dano, danoRefletido);
 				alvos.clear();
 				return;
 			}
@@ -81,7 +86,7 @@ public final class BattleAI {
 		Audio.tocarSom("Charge", 0.1f);
 		
 		String frase = monstro.getNomeMonstro()+ " recarrega.";
-		batalha.exibirMensagemInimigo(frase,null,null);
+		batalha.exibirMensagemInimigo(frase,null,null,null);
 	}
 	
 	// ==================== MÉTODOS AUXILIARES ====================

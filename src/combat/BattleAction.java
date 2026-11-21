@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public final class BattleAction {
-	private static final int CONSTANTE = 10;
+	private static final int CONSTANTE = 15;
 	private static final Random random = new Random();
 	
 	private static int[] resultados = new int[3];
@@ -68,11 +68,12 @@ public final class BattleAction {
 		int estaminaHabilidade = habilidade.getEstaminaHabilidade();
 		resultados[0] = 0;
 		resultados[1] = BattleActionResult.EFETIVO;
+		resultados[2] = 0;
 		
         usuario.setEstaminaAtualCombate(estaminaAtualCombate - estaminaHabilidade);
         
 		if (!verificarPrecisao(usuario, alvos, habilidade)){
-			return new BattleActionResult(resultados[0], resultados[1], false);
+			return new BattleActionResult(resultados[0], resultados[1], false, resultados[2]);
 		}
 		
         if (habilidade.getPoderHabilidade() > 0) resultados[0] = calcularDano(usuario, alvos, habilidade);
@@ -82,7 +83,8 @@ public final class BattleAction {
 		carregarEspecialMonstros(usuario, alvos, habilidade);
 		
 		habilidade.ativarRecarga();
-		return new BattleActionResult(resultados[0], resultados[1], true);
+		
+		return new BattleActionResult(resultados[0], resultados[1], true, resultados[2]);
     }
 	
 	private static void carregarEspecialMonstros(Monsters usuario, List<Monsters> alvos, Skills habilidade){
@@ -92,14 +94,32 @@ public final class BattleAction {
 			case Skills.TipoAlvo.USUARIO:
 				usuario.carregarEspecial(2);
 			break;
-			default:
-				usuario.carregarEspecial(5);
-				for (Monsters monstro : alvos){
-					if (monstro.getClasseAtual() == Monsters.Classes.TANQUE){
-						monstro.carregarEspecial(4);
-					}else monstro.carregarEspecial(2);
-				}
+			case Skills.TipoAlvo.INIMIGO_UNICO:
+				if (usuario.getClasseAtual() == Monsters.Classes.ATACANTE){
+					usuario.carregarEspecial(8);
+				}else usuario.carregarEspecial(5);
 			break;
+			case Skills.TipoAlvo.INIMIGO_AREA:
+				if (usuario.getClasseAtual() == Monsters.Classes.ATACANTE){
+					usuario.carregarEspecial(10);
+				}else usuario.carregarEspecial(8);
+			break;
+			case Skills.TipoAlvo.ALIADO_UNICO:
+				if (usuario.getClasseAtual() == Monsters.Classes.SUPORTE){
+					usuario.carregarEspecial(8);
+				}else usuario.carregarEspecial(4);
+			break;
+			case Skills.TipoAlvo.ALIADO_AREA:
+				if (usuario.getClasseAtual() == Monsters.Classes.SUPORTE){
+					usuario.carregarEspecial(10);
+				}else usuario.carregarEspecial(8);
+			break;
+		}
+		
+		for (Monsters monstro : alvos){
+			if (monstro.getClasseAtual() == Monsters.Classes.TANQUE){
+				monstro.carregarEspecial(8);
+			}else monstro.carregarEspecial(4);
 		}
 		
 		if (habilidade.isTipoEspecial(habilidade.getTipoHabilidade())){
@@ -126,7 +146,7 @@ public final class BattleAction {
 			}
 		}
 		
-		double multiplicadorNivel = 0.8 + (nivelMonstro / 100.0);
+		double multiplicadorNivel = 1.0 + (nivelMonstro / 100.0);
         double danoBase = Math.ceil((forçaMonstro / 1000.0) * (poderHabilidade) * CONSTANTE * multiplicadorNivel);
 		int danoSomado = 0;
 		
@@ -147,14 +167,28 @@ public final class BattleAction {
 			danoSomado += danoFinal;
 			monstro.perderVida(danoFinal);
 			
+			if (monstro.getDamageReflection() > 0){
+				int danoDevolvido = calcularReflexãoDano(monstro, danoFinal);
+				usuario.perderVidaSemEscudo(danoDevolvido);
+				resultados[2] += danoDevolvido;
+			}
+			
 			if (habilidade.getLifeSteal() > 0){
 				int cura = (int) Math.ceil(danoFinal * (habilidade.getLifeSteal() / 100.0));
 				usuario.ganharVida(cura);
 			}
-			
 		}
 		return danoSomado;
     }
+	
+	private static int calcularReflexãoDano(Monsters alvo, int danoFinal){
+		if (alvo == null || danoFinal <= 0) return 0;
+		
+		int damageReflection = alvo.getDamageReflection();
+		int danoDevolvido = (int) Math.ceil(danoFinal * (damageReflection / 100.0));
+		
+		return danoDevolvido;
+	}
 	
 	private static double calcularMultiplicadorElemental(Monsters monstro, Monsters.Elementos elementoAtaque){
 		double multiplicadorElemental = 1.0;

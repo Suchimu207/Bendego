@@ -37,8 +37,8 @@ public final class BattleResult {
             }
         }
 		
-        Grapchics.desenhaCentro("____________________", linhaAtual + 1, Grapchics.PRETO_CLARO);
-        Grapchics.desenhaCentroTTF("[ENTER]: Continuar.", linhaAtual + 3, Grapchics.AMARELO_CLARO);
+        Grapchics.desenhaCentro("____________________", linhaAtual+1, Grapchics.PRETO_CLARO);
+        Grapchics.desenhaCentroTTF("[ENTER]: Continuar.", linhaAtual+3, Grapchics.AMARELO_CLARO);
 		
         Grapchics.atualizarTela();
     }

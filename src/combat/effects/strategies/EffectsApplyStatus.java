@@ -14,6 +14,7 @@ import java.util.Random;
 
 public class EffectsApplyStatus implements EffectsStrategy {
 	private static final Random random = new Random();
+	private static final int BLESS_STATUS_ID = 33;
 	
     private int efeitoValor, efeitoTurnos, efeitoChance;
 	
@@ -44,9 +45,9 @@ public class EffectsApplyStatus implements EffectsStrategy {
 		if (this.status.isPositivo()){
 			processarStatus(alvo, status, efeitoValor, efeitoTurnos);
 		}else{
-			if (!calcularChance(alvo, efeitoChance)){
-				return;
-			}
+			if (alvo.possuiStatus(BLESS_STATUS_ID)) return;
+			if (!calcularChance(alvo, efeitoChance)) return;
+			
 			processarStatus(alvo, status, efeitoValor, efeitoTurnos);
 		}
     }

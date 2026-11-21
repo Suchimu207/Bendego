@@ -91,6 +91,7 @@ public final class BattlePreparation {
 		
 		Grapchics.desenhaTela("____________________",0,linhaAtual++, Grapchics.PRETO_CLARO);
 		List<Monsters> equipe = Inventory.getEquipeLista();
+		int linhaInicialEquipe = linhaAtual;
 		for (Monsters monstroEquipe : equipe){
 			String nomeMonstroExibido = "";
 			
@@ -125,7 +126,7 @@ public final class BattlePreparation {
 		if (Input.getCursorY() > linhaMax-1){
 			Input.setCursorY(linhaInicial);
 		}else if (Input.getCursorY() < linhaInicial){
-			Input.setCursorY(linhaMax-1);
+			Input.setCursorY(linhaInicialEquipe);
 		}
 		
 		Grapchics.atualizarTela();

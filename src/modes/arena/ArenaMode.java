@@ -7,6 +7,7 @@ import combat.Battle;
 import combat.effects.Effects;
 
 import main.inventory.Inventory;
+import main.Terminal;
 import main.Player;
 import main.Shop;
 
@@ -179,13 +180,15 @@ public class ArenaMode implements GameState{
             Input.resetarCursor();
             Input.setCursorY(4);
         }else{
-			this.subEstadoAtual = null;
-			torneioSelecionado = -1;
-            Terminal.mudarEstado(new Maps());
+			Terminal.setEstadoAnterior(this);
+			Terminal.mudarEstado(new Inventory());
         }
 	}
 	
 	private void teclaEsc(){
+		this.subEstadoAtual = null;
+		this.torneioSelecionado = -1;
+        Terminal.mudarEstado(new Maps());
 	}
 	
 	// ==================== DESENHO ====================
@@ -199,7 +202,8 @@ public class ArenaMode implements GameState{
 		int linhaFim = 0;
 		
 		Grapchics.desenhaCentroTTF("Arena - Torneios", linhaAtual++, Grapchics.BRANCO_CLARO);
-		Grapchics.desenhaTTF("E: Sair", 0, linhaAtual++, Grapchics.PRETO_CLARO);
+		Grapchics.desenhaTTF("ESC: Sair", 0, linhaAtual++, Grapchics.PRETO_CLARO);
+		Grapchics.desenhaTTF("E: Abrir inventário", 0, linhaAtual++, Grapchics.PRETO_CLARO);
 		Grapchics.desenhaTTF("Enter: Selecionar torneio", 0, linhaAtual++, Grapchics.PRETO_CLARO);
 		
 		Grapchics.desenhaTela("____________________",0,linhaAtual++, Grapchics.PRETO_CLARO);

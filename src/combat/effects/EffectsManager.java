@@ -18,9 +18,8 @@ public final class EffectsManager {
 		efeitos.put("REMOVE_NEGATIVE_STATUS", new EffectsRemoveNegativeStatus());
 		efeitos.put("REMOVE_POSITIVE_STATUS", new EffectsRemovePositiveStatus());
 		efeitos.put("ACTION_ADVANCE", new EffectsActionAdvance());
-		/*
-        efeitos.put("REMOVE_CONTINUOUS_DAMAGE", new EfeitoRemoverDanoContinuo());
-		*/
+        efeitos.put("REMOVE_DOT", new EffectsRemoveDoT());
+		efeitos.put("REMOVE_PV", new EffectsRemovePV());
     }
 	
     private EffectsManager() {}

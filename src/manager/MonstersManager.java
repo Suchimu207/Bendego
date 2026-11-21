@@ -98,14 +98,18 @@ public final class MonstersManager {
 					JSONObject habInfo = habilidadesArray.getJSONObject(j);
 					int idHabilidade = habInfo.getInt("id");
 					int nivelAprendivel = habInfo.getInt("nivel");
+					
 					Skills habilidadeEncontrada = SkillsManager.getSkillsExistentes().get(idHabilidade);
+					if (habilidadeEncontrada == null){
+						System.out.println(">>Aviso: habilidade [ID:"+idHabilidade
+						+"] não encontrada para o monstro [ID:"+monstros.getInt("id")
+						+"]; ignorada.");
+						continue;
+					}
 					
 					Skills skillAtual = new Skills(habilidadeEncontrada);
-					
-					if (habilidadeEncontrada != null){
-						skillAtual.setNivelNecessario(nivelAprendivel);
-						monstroCarregado.adicionarHabilidadeArvore(nivelAprendivel, skillAtual);
-					}
+					skillAtual.setNivelNecessario(nivelAprendivel);
+					monstroCarregado.adicionarHabilidadeArvore(nivelAprendivel, skillAtual);
 				}
 				monstroCarregado.desbloquearHabilidades();
 				

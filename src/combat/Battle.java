@@ -294,15 +294,15 @@ public final class Battle implements GameState{
 		return false;
 	}
 	
-	protected void exibirMensagemInimigo(String mensagem, Skills habilidadeUsada, String dano){
+	protected void exibirMensagemInimigo(String mensagem, Skills habilidadeUsada, String dano, String danoRefletido){
 		if (campoBatalha != null){
-			campoBatalha.setMensagemInimigo(mensagem, habilidadeUsada, dano);
+			campoBatalha.setMensagemInimigo(mensagem, habilidadeUsada, dano, danoRefletido);
 		}
 	}
 	
-	protected void exibirMensagemAliado(String mensagem, Skills habilidadeUsada, String dano){
+	protected void exibirMensagemAliado(String mensagem, Skills habilidadeUsada, String dano, String danoRefletido){
 		if (campoBatalha != null){
-			campoBatalha.setMensagemAliado(mensagem, habilidadeUsada, dano);
+			campoBatalha.setMensagemAliado(mensagem, habilidadeUsada, dano, danoRefletido);
 		}
 	}
 	

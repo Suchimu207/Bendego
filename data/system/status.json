@@ -202,5 +202,29 @@
     "nome": "Bênção",
     "tipo": "POSITIVE",
     "subtipo": "BUFF"
+  },
+  {
+    "id": 34,
+    "nome": "Dano refletido (25%)",
+    "tipo": "POSITIVE",
+    "subtipo": "BUFF"
+  },
+  {
+    "id": 35,
+    "nome": "Dano refletido (50%)",
+    "tipo": "POSITIVE",
+    "subtipo": "BUFF"
+  },
+  {
+    "id": 36,
+    "nome": "Dano refletido (100%)",
+    "tipo": "POSITIVE",
+    "subtipo": "BUFF"
+  },
+  {
+    "id": 37,
+    "nome": "Raízes",
+    "tipo": "NEGATIVE",
+    "subtipo": "DOT"
   }
 ]

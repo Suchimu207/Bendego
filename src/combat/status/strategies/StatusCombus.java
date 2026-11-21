@@ -71,7 +71,7 @@ public class StatusCombus extends StatusBase {
 	
     @Override
     public String getSubtipo(){
-        return "..."; 
+        return this.dados.getSubtipo(); 
     }
 	
 	@Override

@@ -16,6 +16,7 @@ import java.nio.file.*;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.json.JSONException;
 
 public final class SkillsManager {
 	private static String conteudoJson;
@@ -52,9 +53,9 @@ public final class SkillsManager {
 					elementoConvertido,
 					tipoConvertido,
 					alvoConvertido,
-					skills.getInt("poder"),
-					skills.getInt("precisaoBase"),
-					skills.getInt("estamina"),
+					skills.optInt("poder", 0),
+					skills.optInt("precisaoBase", 0),
+					skills.optInt("estamina", 0),
 					skills.optInt("recarga", 0),
 					skills.optDouble("lifeSteal", 0.0)
 				);
@@ -65,9 +66,9 @@ public final class SkillsManager {
 						JSONObject efeitoObj = efeitosArray.getJSONObject(e);
 						
 						String tipo = efeitoObj.getString("efeito");
-						int alvo = efeitoObj.getInt("alvo");
-						int valor = efeitoObj.getInt("valor");
-						int chance = efeitoObj.optInt("chance",0);
+						int alvo = efeitoObj.optInt("alvo", -1);
+						int valor = efeitoObj.optInt("valor", 0);
+						int chance = efeitoObj.optInt("chance", 0);
 						int turnos = efeitoObj.optInt("turnos", 0);
 						
 						Effects efeito = new Effects(tipo, alvo, valor, chance, turnos);
@@ -79,7 +80,7 @@ public final class SkillsManager {
 			}
         
         System.out.println(">>Habilidades carregadas: " +skillsExistentes.size());
-		}catch (IOException | IllegalArgumentException e){ 
+		}catch (IOException | IllegalArgumentException | JSONException e){ 
 			System.out.println("Erro ao carregar habilidades: "+e.getMessage());
 		}
 	}

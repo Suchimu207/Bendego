@@ -29,6 +29,7 @@ public final class Grapchics {
 	public final static Color AZUL = new Color(5, 5, 76);
 	public final static Color MAGENTA = new Color(76, 5, 76);
 	public final static Color CIANO = new Color(5, 76, 76);
+	public final static Color LARANJA = new Color(236, 88, 30);
 	public final static Color BRANCO = new Color(235, 235, 235);
 	
 	public final static Color PRETO_CLARO = new Color(153, 153, 153);
@@ -54,6 +55,8 @@ public final class Grapchics {
 	public final static Color ELEMENTO_METAL = new Color(173, 173, 173);
 	public final static Color ELEMENTO_VENTO = new Color(177, 251, 177);
 	public final static Color ELEMENTO_FISICO = new Color(249, 192, 78);
+	
+	public final static Color BRANCO_ESCUDO = new Color(224, 225, 225);
 	
 	// ==================== FONTES ====================
 	

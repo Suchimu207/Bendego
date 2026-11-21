@@ -3,6 +3,7 @@ package world;
 import static main.Terminal.mudarEstado;
 
 import main.inventory.Inventory;
+import main.Terminal;
 import main.Player;
 import main.Shop;
 import main.Title;
@@ -128,6 +129,7 @@ public final class Maps implements GameState{
 	private void teclaShift(){}
 	
 	private void teclaInventário(){
+		Terminal.setEstadoAnterior(this);
 		mudarEstado(new Inventory());
 	}
 	

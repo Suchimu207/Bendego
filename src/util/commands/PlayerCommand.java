@@ -73,7 +73,6 @@ public class PlayerCommand implements Command {
                 }
                 int quantidade = Integer.parseInt(args[1]);
                 Player.ganharOuro(quantidade);
-                System.out.println(">>Ganho: "+quantidade+" de ouro.");
                 System.out.println(">>Ouro atual: "+Player.getOuro());
                 break;
 			

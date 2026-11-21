@@ -6,11 +6,13 @@ public class BattleActionResult {
 	public static final int SUPER_EFETIVO = 2;
 	
     private int danoRealizado;
+	private int danoRefletido;
 	private int efetividade;
 	private boolean acerto;
 	
-    protected BattleActionResult(int danoRealizado, int efetividade, boolean acerto){
+    protected BattleActionResult(int danoRealizado, int efetividade, boolean acerto, int danoRefletido){
 		this.danoRealizado = danoRealizado;
+		this.danoRefletido = danoRefletido;
 		this.efetividade = efetividade;
 		this.acerto = acerto;
     }
@@ -22,6 +24,15 @@ public class BattleActionResult {
 	public void setDanoRealizado(int danoRealizado){
 		if (danoRealizado < 0) danoRealizado = 0;
 		this.danoRealizado = danoRealizado;
+	}
+	
+	public int getDanoRefletido(){
+		return danoRefletido;
+	}
+	
+	public void setDanoRefletido(int danoRefletido){
+		if (danoRefletido < 0) danoRefletido = 0;
+		this.danoRefletido = danoRefletido;
 	}
 	
 	public boolean isAcerto(){

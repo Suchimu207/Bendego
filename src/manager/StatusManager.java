@@ -90,6 +90,10 @@ public final class StatusManager {
 			case 30: return new StatusDamageDecreased(dados, 0.25);
 			case 31: return new StatusDamageDecreased(dados, 0.50);
 			case 32: return new StatusDamageDecreased(dados, 0.75);
+			case 33: return new StatusBless(dados);
+			case 34: return new StatusDamageReflection(dados, 25);
+			case 35: return new StatusDamageReflection(dados, 50);
+			case 36: return new StatusDamageReflection(dados, 100);
             default: return null;
         }
 	}
