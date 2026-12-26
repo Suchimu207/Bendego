@@ -89,9 +89,10 @@
 
 - id: 14
   descricao: |
-    Após sair de Gardenia, sua cidade adotiva, esta fada viajou para a
-    dimensão mágica do Overworld, com o intuito de estudar no colégio
-    de fadas do reino de Magix.
+    Após sair de Gardenia, sua cidade adotiva, esta fada viajou para o
+    Overworld, com o intuito de estudar 
+    no colégio de fadas do reino mágico 
+    de Magix.
     
 - id: 15
   descricao: |
@@ -122,6 +123,9 @@
   descricao: |
     Nas nuvens do Aetherworld, não é díficil encontrar uma destas criaturas
     descendo para o Overworld em busca de uma brisa tranquila nas florestas.
+    /
+    Conhecidos pela sua existência etérea, sua passagem costuma acalmar
+    corações aflitos.
 
 - id: 20
   descricao: |
@@ -130,7 +134,9 @@
 
 - id: 21
   descricao: |
-    [...]
+    Fortes e destemidos, Warriors são vistos apenas como mercenários e lutadores excepcionais das arenas
+    do Overworld. No entanto, desempenham
+    um papel fundamental na proteção e preservação das culturas de diversas tribos nômades das dunas.
 
 - id: 22
   descricao: |
@@ -191,8 +197,7 @@
   descricao: |
     Uma famosa boxeadora polvo das Profundezas do Overworld. 
     /
-    Ela é conhecida pelo seu jeito... 
-    Levemente trapaceiro.
+    Ela é conhecida pelo suas jogadas sujas e reviravoltas inacreditáveis.
     
 - id: 30
   descricao: |
@@ -204,42 +209,133 @@
     Fayemelia trabalha em uma taverna na Baía Pirata e já não suporta mais
     ser paparicada todos os dias.
     /
-    Por causa de sua fama, quando os homens pedem um pouco de sua
-    atenção, eles costumam dizer:
-    "Tudo fica melhor com ela
+    Famosa pelo seu sorriso estonteante 
+    e curvas deslumbrantes, os homens
+    sempre pedem um pouco de atenção, dizendo:
+    /
+    "Tudo fica melhor com você
     por perto".
     /
     No entanto, tome cuidado com seu temperamento explosivo; se você a irritar, vai sentir na pele.
 
 - id: 32
   descricao: |
-    The Blesstle, the Water Realm's ambassadors of light. These shy and 
-    gentle creatures swoop gently from sky to water, water to sky with ease. Their shells 
-    come with a free golden paint job. (adaptar)
-
+    Moradores do Reino da Água no Aetherworld, estas tímidas e gentis criaturas transitam graciosamente
+    entre o céu e água com facilidade. Seus cascos possuem um lindo padrão 
+    de ouro pintado à mão.
+    
 - id: 33
   descricao: |
-    The Light Sphinxes were the holy guardians of the ancient pharaohs. Nowadays 
-    they watch over the tombs to keep out adventurers who seek to plunder their vast treasures! (adaptar)
-    
+    As Light Sphinxes são guardiãs dos antigos faráos. Até hoje, costumam vigiar suas tumbas para garantir 
+    que nenhum ladrão roube seu tesouro.
+
 - id: 34
   descricao: |
-    Flickies are the inhabitants of the ‘dark fire’ pits, unseen by man for generations. 
-    These quirky, fast-moving gremlins are capable of causing chaos wherever they roam. (adaptar)
+    Flickies são nativos do Fosso Negro do Netherworld, um lugar desconhecido por muitos. Estes ágeis e minuciosos 
+    largatos são capazes de espalhar 
+    o caos por qualquer lugar que passarem.
     
 - id: 35
   descricao: |
-    A young Greenasaur has little control over her flames and can be a menace in the forest, suffering exile and rejection. 
-    However, once grown, Greenasaur helps to protect everything she loves with strength and wisdom. (adaptar)
+    Uma jovem Greenasaur tem pouco controle sobre suas chamas e pode ser um perigo as florestas do Overworld, 
+    assim sofrendo exílio e rejeição. Contudo, ao crescer, Greenasaur protege tudo que ela ama com 
+    força e sabedoria.
     
 - id: 36
   descricao: |
-    Things get very messy when Gastosquish is involved! Slick and slimy, Gastosquish 
-    is great for supporting your team and soaking up enemy attacks. (adaptar)
+    As coisas costumam ficar bem escorregadias quando um Gastosquish está por perto! 
+    /
+    Nativos das lagoas nas planícies rochosas do Overworld, eles utilizam
+    seus corpos lisos e pegajosos para proteger seu habitat de invasores.
     
 - id: 37
   descricao: |
-    Manolyth has a bit of a temper. He used to announce himself as the greatest sorcerer of all time 
-    but people didn’t take him seriously so he just started hexing everyone he didn’t like. 
-    Make sure you’re nice to him!
-    (Aprendiz de Goldfield, adaptar)
+    Manolyth tem uma personalidade peculiar. 
+    /
+    Ele vive se autoproclamando o maior feiticeiro de todos os tempos, mesmo
+    sendo o pior aluno do Goldfield. Apesar disso, ele joga alguns feitiços
+    em todo mundo que discorda dele. 
+    /
+    Logo, não se esqueça de ser legal com o futuro da magia!
+
+- id: 37
+  descricao: |
+
+- id: 38
+  descricao: |
+
+- id: 39
+  descricao: |
+
+- id: 40
+  descricao: |
+
+- id: 41
+  descricao: |
+    Pandaken possui a vontade do fogo, 
+    um forte amor pela natureza e uma 
+    fraqueza por bolinhos de arroz. 
+    /
+    Ele dedica sua vida para treinar
+    nas montanhas Wang Sun, sob a tutela
+    do Mestre Fong, assim ganhando uma força monstruosa e os mais finos reflexos.
+    
+- id: 42
+  descricao: |
+
+- id: 43
+  descricao: |  
+  
+- id: 44
+  descricao: |
+  
+- id: 45
+  descricao: |
+  
+- id: 46
+  descricao: |
+  
+- id: 47
+  descricao: |
+
+- id: 48
+  descricao: |
+  
+- id: 49
+  descricao: |
+  
+- id: 50
+  descricao: |
+  
+- id: 51
+  descricao: |
+  
+- id: 52
+  descricao: |
+  
+- id: 53
+  descricao: |
+  
+- id: 54
+  descricao: |
+  
+- id: 55
+  descricao: |
+  
+- id: 56
+  descricao: |
+  
+- id: 57
+  descricao: |
+    ...
+    
+  
+  
+- id: 58
+  descricao: |
+  
+- id: 59
+  descricao: |
+  
+- id: 60
+  descricao: |

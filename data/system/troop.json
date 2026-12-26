@@ -125,15 +125,23 @@
   },
   {
 	"id": 8,
-	"nome": "[...]",
+	"nome": "Saraah",
     "inimigos": [
 	  {
         "idMonstro": 2,
-        "nivel": 3
+        "nivel": 5,
+		"habilidades": [
+			{ "id": 3},
+			{ "id": 116}
+		]
       },
 	  {
         "idMonstro": 2,
-        "nivel": 3
+        "nivel": 5,
+		"habilidades": [
+			{ "id": 3},
+			{ "id": 116}
+		]
       }
     ],
     "exp": 150,
@@ -141,11 +149,11 @@
   },
   {
 	"id": 9,
-	"nome": "[...]",
+	"nome": "W.G_ULTRA",
     "inimigos": [
 	  {
         "idMonstro": 20,
-        "nivel": 4
+        "nivel": 5
       },
 	  {
         "idMonstro": 38,
@@ -157,19 +165,19 @@
   },
   {
 	"id": 10,
-	"nome": "[...]",
+	"nome": "Babu",
     "inimigos": [
 	  {
         "idMonstro": 2,
-        "nivel": 4
-      },
-	  {
-        "idMonstro": 22,
         "nivel": 5
       },
 	  {
+        "idMonstro": 22,
+        "nivel": 6
+      },
+	  {
         "idMonstro": 2,
-        "nivel": 4
+        "nivel": 5
       },
     ],
     "exp": 150,
@@ -177,19 +185,19 @@
   },
   {
 	"id": 11,
-	"nome": "[...]",
+	"nome": "I_believe_it",
     "inimigos": [
 	  {
         "idMonstro": 10,
-        "nivel": 5
+        "nivel": 6
       },
 	  {
         "idMonstro": 19,
-        "nivel": 5
+        "nivel": 7
       },
 	  {
         "idMonstro": 12,
-        "nivel": 5
+        "nivel": 6
       },
     ],
     "exp": 200,
@@ -197,19 +205,19 @@
   },
   {
 	"id": 12,
-	"nome": "[...]",
+	"nome": "OLD_ROMAN",
     "inimigos": [
 	  {
         "idMonstro": 38,
-        "nivel": 5
-      },
-	  {
-        "idMonstro": 25,
         "nivel": 7
       },
 	  {
+        "idMonstro": 25,
+        "nivel": 8
+      },
+	  {
         "idMonstro": 19,
-        "nivel": 5
+        "nivel": 7
       },
     ],
     "exp": 450,
@@ -217,99 +225,99 @@
   },
   {
 	"id": 13,
-	"nome": "[...]",
+	"nome": "Miau",
     "inimigos": [
 	  {
         "idMonstro": 4,
-        "nivel": 5
+        "nivel": 10
       },
 	  {
         "idMonstro": 4,
-        "nivel": 5
+        "nivel": 10
       }
     ],
-    "exp": 150,
+    "exp": 300,
     "ouro": 20
   },
   {
 	"id": 14,
-	"nome": "[...]",
+	"nome": "Valderti",
     "inimigos": [
 	  {
         "idMonstro": 16,
-        "nivel": 5
+        "nivel": 10
       },
 	  {
         "idMonstro": 35,
-        "nivel": 6
+        "nivel": 12
       }
     ],
-    "exp": 150,
+    "exp": 350,
     "ouro": 30
   },
   {
 	"id": 15,
-	"nome": "[...]",
+	"nome": "Shaolin_Do_Sertão",
     "inimigos": [
 	  {
         "idMonstro": 3,
-        "nivel": 5
+        "nivel": 12
       },
 	  {
         "idMonstro": 34,
-        "nivel": 7
+        "nivel": 12
       },
 	  {
         "idMonstro": 3,
-        "nivel": 6
+        "nivel": 12
       },
     ],
-    "exp": 200,
+    "exp": 520,
     "ouro": 40
   },
   {
 	"id": 16,
-	"nome": "[...]",
+	"nome": "Flavinho_Do_Pneu",
     "inimigos": [
 	  {
         "idMonstro": 30,
-        "nivel": 6
+        "nivel": 12
       },
 	  {
         "idMonstro": 26,
-        "nivel": 7
+        "nivel": 14
       },
 	  {
         "idMonstro": 4,
-        "nivel": 6
+        "nivel": 12
       },
     ],
-    "exp": 250,
+    "exp": 600,
     "ouro": 50
   },
   {
 	"id": 17,
-	"nome": "[...]",
+	"nome": "Pai_da_Mentira",
     "inimigos": [
 	  {
         "idMonstro": 16,
-        "nivel": 7
+        "nivel": 14
       },
 	  {
         "idMonstro": 14,
-        "nivel": 8
+        "nivel": 15
       },
 	  {
         "idMonstro": 35,
-        "nivel": 7
+        "nivel": 14
       },
     ],
-    "exp": 500,
+    "exp": 950,
     "ouro": 150
   },
   {
 	"id": 18,
-	"nome": "[...]",
+	"nome": "Best_World_Boss",
     "inimigos": [
 	  {
         "idMonstro": 39,
@@ -325,22 +333,22 @@
   },
   {
 	"id": 19,
-	"nome": "[...]",
+	"nome": "LendasDuBaba",
     "inimigos": [
 	  {
         "idMonstro": 4,
-        "nivel": 5
+        "nivel": 10
       },
 	  {
         "idMonstro": 3,
-        "nivel": 5
+        "nivel": 12
       },
 	  {
         "idMonstro": 4,
-        "nivel": 5
+        "nivel": 10
       }
     ],
-    "exp": 150,
+    "exp": 500,
     "ouro": 30
   },
 ]

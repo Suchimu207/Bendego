@@ -170,4 +170,16 @@
     }
     ],
   },
+  {
+    "id": 15,
+	"nome": "S. Energizado",
+    "descricao": "50% de estamina extra.",
+	"efeitos": [
+    {
+	"efeito": "BONUS_ATTRIBUTE",
+	"valor": 50,
+	"atributo": 3,
+    }
+    ],
+  },
 ]

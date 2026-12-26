@@ -8,7 +8,8 @@ import combat.effects.Effects;
 import combat.effects.EffectsStrategy;
 
 public class EffectsActionAdvance implements EffectsStrategy {
-
+	private static final int ROOTS_STATUS_ID = 37;
+	
     @Override
     public void aplicar(Monsters usuario, Monsters alvo, Skills habilidade, Effects efeito, BattleTurn turno){
 		if (usuario == null || alvo == null || efeito == null || turno == null) return;
@@ -17,9 +18,9 @@ public class EffectsActionAdvance implements EffectsStrategy {
         
 		int efeitoValor = efeito.getValor();
 		
-		if (unidade != null && efeitoValor > 0){
+		if (unidade != null && efeitoValor > 0 && alvo.getVidaAtualCombate() > 0){
             if (efeitoValor >= 100){
-                turno.forcarProximoTurno(unidade);
+				if (!alvo.possuiStatus(ROOTS_STATUS_ID)) turno.forcarProximoTurno(unidade);
             }else{
                 unidade.avancarAção(efeitoValor);
             }
@@ -27,7 +28,7 @@ public class EffectsActionAdvance implements EffectsStrategy {
     }
 	
     @Override
-    public String getNome() {
+    public String getNome(){
         return "ACTION_ADVANCE";
     }
 	

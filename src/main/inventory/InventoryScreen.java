@@ -5,6 +5,7 @@ import bestiary.Skills;
 import manager.MonstersDescriptionManager;
 import util.Grapchics;
 import util.description.SkillDescription;
+import util.description.TeamDescription;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -51,7 +52,9 @@ public final class InventoryScreen {
             Monsters monstroEquipe = equipeTabela.get(slot);
             if (monstroEquipe != null){
                 String nomeMonstroExibido = monstroEquipe.getNomeMonstro() + " Nv" + monstroEquipe.getNivelAtual();
-                Grapchics.desenhaTTF(nomeMonstroExibido, 0, posicaoLinhaEquipe++, Grapchics.BRANCO_CLARO);
+                Grapchics.desenhaTTF(nomeMonstroExibido, 0, posicaoLinhaEquipe, Grapchics.BRANCO_CLARO);
+				TeamDescription.desenhaMonstroElementos(monstroEquipe, posicaoLinhaEquipe, nomeMonstroExibido);
+				posicaoLinhaEquipe++;
             }else{
                 Grapchics.desenhaTTF("[Vazio]", 0, posicaoLinhaEquipe++, Grapchics.PRETO_CLARO);
             }
@@ -63,22 +66,25 @@ public final class InventoryScreen {
         int inicioLista = (paginaAtual - 1) * 24;
         int fimLista = Math.min(inicioLista + 24, monstrosInventario.size());
         int linhaAtual = 5;
-
+		
+		// Organizar o MAP colocando os monstros favoritos e equipados primeiro.
+		
         for (int i = inicioLista + 1; i <= fimLista; i++){
             Monsters monstro = monstrosInventario.get(i);
             if (monstro == null) continue;
-
+			
             boolean selecionado = (i == cursorY);
             int indicadorEquipado = monstro.isMonstroEquipado() ? 69 : 0;
             int indicadorFavorito = monstro.isMonstroFavorito() ? 3 : 0;
             String nomeExibido = monstro.getNomeMonstro() + " Nv" + monstro.getNivelAtual();
-
+			
+			Color cor = (monstro.isMonstroEquipado() || monstro.isMonstroFavorito()) ? Grapchics.BRANCO_CLARO : Grapchics.PRETO_CLARO;
+			
             if (selecionado){
                 Grapchics.desenhaHibrido(nomeExibido, indicadorEquipado, indicadorFavorito, 1, linhaAtual++, Grapchics.AMARELO_CLARO);
             }else{
-                Color cor = (monstro.isMonstroEquipado() || monstro.isMonstroFavorito()) ? Grapchics.BRANCO_CLARO : Grapchics.PRETO_CLARO;
-                Grapchics.desenhaHibrido(nomeExibido, indicadorEquipado, indicadorFavorito, 0, linhaAtual++, cor);
-            }
+				Grapchics.desenhaHibrido(nomeExibido, indicadorEquipado, indicadorFavorito, 0, linhaAtual++, cor);
+			}
         }
         return linhaAtual;
     }
@@ -196,8 +202,8 @@ public final class InventoryScreen {
         if (descricao != null && !descricao.isEmpty()){
             List<String> linhasFormatadas = quebrarTexto(descricao, 38);
             int maxLinhasVisiveis = 33;
-            for (int i = offsetBiografia; i < linhasFormatadas.size() && (linhaY - 5) < maxLinhasVisiveis; i++) {
-                Grapchics.desenhaTTF(linhasFormatadas.get(i), 0, linhaY++, Grapchics.BRANCO_CLARO);
+            for (int i = offsetBiografia; i < linhasFormatadas.size() && (linhaY - 5) < maxLinhasVisiveis; i++){
+                Grapchics.desenhaTTF(linhasFormatadas.get(i), 0, linhaY++, Grapchics.BRANCO_CLARO, Grapchics.FUNDO);
             }
         }else{
             Grapchics.desenhaTTF("[PLACEHOLDER].", 0, linhaY++, Grapchics.PRETO_CLARO);

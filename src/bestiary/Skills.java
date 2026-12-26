@@ -197,6 +197,7 @@ public class Skills {
 		if (getElementoHabilidade().contains(Monsters.Elementos.METAL.toString())) return Grapchics.ELEMENTO_METAL;
 		if (getElementoHabilidade().contains(Monsters.Elementos.VENTO.toString())) return Grapchics.ELEMENTO_VENTO;
 		if (getElementoHabilidade().contains(Monsters.Elementos.FISICO.toString())) return Grapchics.ELEMENTO_FISICO;
+		if (getElementoHabilidade().contains(Monsters.Elementos.ETER.toString())) return Grapchics.ELEMENTO_ETER;
 		return Grapchics.BRANCO_CLARO;
 	}
 	

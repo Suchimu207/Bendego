@@ -364,7 +364,8 @@ public class Monsters {
 		if (habilidade == null) return false;
 		
 		for (Map.Entry<SlotHabilidade, Skills> entry : skillsAtivas.entrySet()){
-			if (entry.getValue() == habilidade){
+			if (entry.getValue() == habilidade) return true;
+			if (entry.getValue().getIdHabilidade() == habilidade.getIdHabilidade()){
 				return true;
 			}
 		}
@@ -425,6 +426,12 @@ public class Monsters {
 		}
 	}
 	
+	public boolean isHabilidadeEspecial(Skills habilidade){
+		if (habilidade == null) return false;
+		if (habilidade.getTipoHabilidade() == Skills.TipoHabilidade.ESPECIAL) return true;
+		return false;
+	}
+	
 	public void carregarEspecial(int carga){
 		if (carga > this.barraEspecialMaximo || carga <= 0) return;
 		this.barraEspecialAtual = Math.min(this.barraEspecialMaximo, carga+this.barraEspecialAtual);
@@ -447,13 +454,18 @@ public class Monsters {
 	public int getBarraEspecialAtual(){
 		return barraEspecialAtual;
 	}
-
+	
 	public int getBarraEspecialMaximo(){
 		return barraEspecialMaximo;
 	}
 	
 	public int getQuantidadeSlotsOcupados(){
 		return skillsAtivas.size();
+	}
+	
+	public void setBarraEspecialAtual(int carga){
+		if (carga <= 0) carga = 0;
+		this.barraEspecialAtual = carga;
 	}
 	
 	// ==================== EXPERIÊNCIA/NIVEL ====================
@@ -466,7 +478,7 @@ public class Monsters {
 		
 		while (this.expAtual >= expNecessaria && this.nivelAtual < NIVEL_MAXIMO){
 			expAtual -= expNecessaria;
-			subirNivel(1);
+			subirNivel(1, true);
 			
 			if (nivelAtual < NIVEL_MAXIMO){
 				expNecessaria = getExpNecessaria();
@@ -479,7 +491,7 @@ public class Monsters {
 		return 100 * this.nivelAtual;
 	}
 	
-	public void subirNivel(int quantidade){
+	public void subirNivel(int quantidade, boolean desbloqueio){
 		if (quantidade <= 0) return;
     
 		int niveisReais = Math.min(quantidade, NIVEL_MAXIMO-this.nivelAtual);
@@ -494,7 +506,7 @@ public class Monsters {
 			
 			this.speedAtual += (int) Math.ceil((this.speedBase/3));
 		}
-		this.desbloquearHabilidades();
+		if (desbloqueio) this.desbloquearHabilidades();
 	}
 	
 	public boolean isNivelMaximo(){
@@ -531,8 +543,8 @@ public class Monsters {
 	// ==================== COMBATE ====================
 	
 	public void ganharVida(int cura){		
-		if (cura <= 0) return;
-    
+		if (this.getVidaAtualCombate() <= 0 || cura <= 0) return;
+		
 		int vidaMaxima = this.getVidaAtualCombateMaxima();
 		int novaVida = Math.min(vidaMaxima, this.getVidaAtualCombate()+cura);
     
@@ -586,6 +598,8 @@ public class Monsters {
 	}
 	
 	public boolean podeAgir(){
+		if (this.getVidaAtualCombate() <= 0) return false;
+		
 		if (this.statusAtuais == null || this.statusAtuais.isEmpty()){
 			return true;
 		}
@@ -690,6 +704,7 @@ public class Monsters {
 	}
 	
 	public void setVidaAtual(int vidaAtual){
+		if (vidaAtual <= 0) vidaAtual = 1;
 		this.vidaAtual = vidaAtual;
 	}
 	
@@ -704,6 +719,7 @@ public class Monsters {
 	}
 	
 	public void setForcaAtual(int forcaAtual){
+		if (forcaAtual <= 0) forcaAtual = 1;
 		this.forçaAtual = forcaAtual;
 	}
 	
@@ -718,6 +734,7 @@ public class Monsters {
 	}
 	
 	public void setSpeedAtual(int speedAtual){
+		if (speedAtual <= 0) speedAtual = 1;
 		this.speedAtual = speedAtual;
 	}
 	
@@ -783,6 +800,7 @@ public class Monsters {
 		if (elementos.contains(Elementos.METAL.toString())) return Grapchics.ELEMENTO_METAL;
 		if (elementos.contains(Elementos.VENTO.toString())) return Grapchics.ELEMENTO_VENTO;
 		if (elementos.contains(Elementos.FISICO.toString())) return Grapchics.ELEMENTO_FISICO;
+		if (elementos.contains(Elementos.ETER.toString())) return Grapchics.ELEMENTO_ETER;
 		return Grapchics.BRANCO_CLARO;
 	}
 	
@@ -1012,9 +1030,9 @@ public class Monsters {
 	}
 	
 	public void limparStatus(){
-		if (statusAtuais == null) return;
-		statusAtuais.clear();
-		imunidadesTemp.clear();
+		if (this.statusAtuais == null) return;
+		this.statusAtuais.clear();
+		this.imunidadesTemp.clear();
 	}
 	
 	// ==================== OUTROS ====================

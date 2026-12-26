@@ -38,7 +38,7 @@ public final class Grapchics {
 	public final static Color AMARELO_CLARO = new Color(248, 248, 98);
 	public final static Color AZUL_CLARO = new Color(73, 73, 253);
 	public final static Color MAGENTA_CLARO = new Color(250, 53, 253);
-	public final static Color CIANO_CLARO = new Color(154, 254, 254);
+	public final static Color CIANO_CLARO = new Color(174, 254, 254);
 	public final static Color BRANCO_CLARO = new Color(247, 250, 250);
 	
 	public final static Color FUNDO = new Color(26, 30, 30);
@@ -55,6 +55,7 @@ public final class Grapchics {
 	public final static Color ELEMENTO_METAL = new Color(173, 173, 173);
 	public final static Color ELEMENTO_VENTO = new Color(177, 251, 177);
 	public final static Color ELEMENTO_FISICO = new Color(249, 192, 78);
+	public final static Color ELEMENTO_ETER = new Color(154, 254, 254);
 	
 	public final static Color BRANCO_ESCUDO = new Color(224, 225, 225);
 	
@@ -220,7 +221,7 @@ public final class Grapchics {
 			tela.clear();
 		}
 		tela.setActiveLayer(camadaOriginal); 
-		// tela.clear();
+		tela.clear();
 	}
 	
 	public static void atualizarTela(){

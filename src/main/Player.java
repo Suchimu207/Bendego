@@ -5,8 +5,8 @@ public final class Player {
 	private static final int TORNEIOS_VENCIDOS_INICIAL = 0;
 	private static final int POSIÇÃO_INICIAL_X = 19;
 	private static final int POSIÇÃO_INICIAL_Y = 9;
-	private static final int REPUTAÇÃO_INICIAL = 1;
-	private static final int REPUTAÇÃO_MÁXIMA = 5000;
+	private static final int REPUTAÇÃO_INICIAL = 0;
+	private static final int REPUTAÇÃO_MÁXIMA = 9999;
 	
 	private static Player jogador;
     private int ouro;
@@ -93,6 +93,7 @@ public final class Player {
 	}
 	
 	public static void setReputaçãoAtual(int reputaçãoAtual){
+		if (reputaçãoAtual < 0) reputaçãoAtual = 0;
 		jogador.reputaçãoAtual = reputaçãoAtual;
 	}
 	

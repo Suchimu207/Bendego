@@ -42,110 +42,46 @@ public class BattleCommand implements Command {
                 }
 				int id = Integer.parseInt(args[1]);
 				
-				if (aliados == null || id < 0 || inimigos == null || aliados.length <= 0 || inimigos.size() <= 0){
-					System.out.println(">>Monstro (ID_CAMPO:"+id+") não encontrado.");
-					return;
-				}
+				Monsters alvo = resolverId(id);
 				
-				switch (id){
-					case 0:
-					case 1:
-					if (aliados[0] == null){
-						return;
-					}
-					Monsters monstroAliado = aliados[0];
-					listarMonstro(monstroAliado, true);
-					break;
-					
-					case 2:
-					if (aliados[1] == null){
-						return;
-					}
-					monstroAliado = aliados[1];
-					listarMonstro(monstroAliado, true);
-					break;
-					
-					case 3:
-					if (aliados[2] == null){
-						return;
-					}
-					monstroAliado = aliados[2];
-					listarMonstro(monstroAliado, true);
-					break;
-					
-					case 4:
-					if (inimigos.get(0) == null){
-						return;
-					}
-					Monsters monstroInimigo = inimigos.get(0);
-					listarMonstro(monstroInimigo, false);
-					break;
-					
-					case 5:
-					if (inimigos.get(1) == null){
-						return;
-					}
-					monstroInimigo = inimigos.get(1);
-					listarMonstro(monstroInimigo, false);
-					break;
-					
-					case 6:
-					if (inimigos.get(2) == null){
-						return;
-					}
-					monstroInimigo = inimigos.get(2);
-					listarMonstro(monstroInimigo, false);
-					break;
+				if (alvo != null){
+					if (id <= 3) listarMonstro(alvo, true);
+					if (id >= 4) listarMonstro(alvo, false);
 				}
-				break;
-			    
+			break;
+
             case "applyStatus":
 				if (args.length < 4){
                     System.out.println("Uso: battle applyStatus <id_Campo> <id_Status> <duração>");
                     return;
                 }
 				
-				int idCampo = Integer.parseInt(args[1]);
+				id = Integer.parseInt(args[1]);
 				int idStatus = Integer.parseInt(args[2]);
 				int duracao = Integer.parseInt(args[3]);
 				
-				if (aliados == null || idCampo < 0 || inimigos == null || aliados.length <= 0 || inimigos.size() <= 0){
-					System.out.println(">>Monstro (ID_CAMPO:"+idCampo+") não encontrado.");
-					return;
-				}
-				
-				Monsters alvo = null;
-				
-				switch (idCampo){
-					case 0:
-					case 1:
-						if (aliados[0] != null) alvo = aliados[0];
-						break;
-					case 2:
-						if (aliados[1] != null) alvo = aliados[1];
-						break;
-					case 3:
-						if (aliados[2] != null) alvo = aliados[2];
-						break;
-					case 4:
-						if (inimigos.get(0) != null) alvo = inimigos.get(0);
-						break;
-					case 5:
-						if (inimigos.get(1) != null) alvo = inimigos.get(1);
-						break;
-					case 6:
-						if (inimigos.get(2) != null) alvo = inimigos.get(2);
-						break;
-					}
+				alvo = resolverId(id);
 				
 				Effects efeitoStatus = new Effects("APPLY_STATUS", 1, idStatus, 100, duracao);
 				
 				EffectsStrategy estrategia = EffectsManager.getEfeito("APPLY_STATUS");
-				if (estrategia != null){
+				if (alvo != null && estrategia != null){
 					estrategia.aplicar(alvo, alvo, null, efeitoStatus, null);
 					System.out.println(">>Status (ID:"+idStatus+") aplicado com sucesso ao monstro "+alvo.getNomeMonstro()+" por "+duracao+" turnos.");
 				}
-                break;
+			break;
+			
+			case "activateSpecial":
+				if (args.length < 2){
+                    System.out.println("Uso: battle activateSpecial <id_Campo>");
+                    return;
+                }
+				id = Integer.parseInt(args[1]);
+				
+				alvo = resolverId(id);
+				if (alvo != null) alvo.carregarEspecialCompleto();
+				System.out.println(">>Especial do "+alvo.getNomeMonstro()+" carregado com sucesso.");
+			break;
         }
     }
     
@@ -153,7 +89,8 @@ public class BattleCommand implements Command {
     public String getUso(){
         String uso = "Subcomandos: \n"+
         "listUnit <id_Campo> \n"+
-        "applyStatus <id_Campo> <id_Status> <duração> \n";
+        "applyStatus <id_Campo> <id_Status> <duração> \n"+
+		"activateSpecial <id_Campo>";
         
         return uso;
     }
@@ -163,6 +100,28 @@ public class BattleCommand implements Command {
         return "Gerencia unidades e status em batalha.";
     }
     
+	// ==================== MÉTODOS AUXILIARES ====================
+	
+	private Monsters resolverId(int id){
+		Monsters alvo = null;
+		
+		if (this.aliados == null || id < 0 || this.inimigos == null || this.aliados.length <= 0 || this.inimigos.size() <= 0){
+			System.out.println(">>Monstro (ID_CAMPO:"+id+") não encontrado.");
+			return alvo;
+		}
+		
+		switch (id){
+			case 0:
+			case 1: alvo = this.aliados[0]; break;
+			case 2: alvo = this.aliados[1]; break;
+			case 3: alvo = this.aliados[2]; break;
+			case 4: alvo = this.inimigos.get(0); break;
+			case 5: alvo = this.inimigos.get(1); break;
+			case 6: alvo = this.inimigos.get(2); break;
+		}
+		return alvo;
+	}
+	
 	private void listarMonstro(Monsters monstro, boolean isAliado){
 		System.out.println("\n=== "+monstro.getNomeMonstro()+ " ===");
 		

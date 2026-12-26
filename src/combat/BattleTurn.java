@@ -61,7 +61,12 @@ public final class BattleTurn {
 		}
 		
 		if (!monstro.podeAgir()){
-			String frase = monstro.getNomeMonstro()+" perdeu a rodada.";
+			String frase = "";
+			
+			if (monstro.getVidaAtualCombate() <= 0){
+				frase = monstro.getNomeMonstro()+" foi derrotado(a).";
+			}else frase = monstro.getNomeMonstro()+" perdeu a rodada.";
+			
 			if (unidadeAtual.isAliado()){
 				batalha.exibirMensagemAliado(frase, null, null, null);
 			}else{

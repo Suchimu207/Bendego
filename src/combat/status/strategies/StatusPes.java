@@ -31,7 +31,7 @@ public class StatusPes extends StatusBase {
     public void checar(Monsters alvo){
 		if (duraçãoAtual <= 0) return;
 		
-		int dano = (int) Math.ceil(alvo.getVidaAtualCombateMaxima() * (10 / 100.0));
+		int dano = (int) Math.ceil(alvo.getVidaAtualCombateMaxima() * (5 / 100.0));
 		alvo.perderVidaSemEscudo(dano);
 		
 		int perda = (int) Math.ceil(alvo.getEstaminaAtual() * (10 / 100.0));

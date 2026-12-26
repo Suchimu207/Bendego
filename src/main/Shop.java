@@ -13,6 +13,7 @@ import manager.SkillsManager;
 import util.GameState;
 import util.Grapchics;
 import util.Input;
+import util.description.TeamDescription;
 
 import world.Maps;
 
@@ -255,6 +256,7 @@ public final class Shop implements GameState{
 		}else if (subEstadoAtual == SubEstadosLoja.RECIBO){
 			Shop.limparCarrinho();
 			subEstadoAtual = null;
+			Terminal.setEstadoAnterior(this);
 			mudarEstado(new Inventory());
 		}
 	}
@@ -450,12 +452,8 @@ public final class Shop implements GameState{
 			int tamanhoElementos = infoMonstro.getElementosAtuais().length();
 			
             Grapchics.desenhaTTF(nomeMonstro, 0, linhaItem, Grapchics.BRANCO_CLARO);
-			Grapchics.desenhaTTF("(", tamanhoNome+1, linhaItem, Grapchics.BRANCO_CLARO);
-			
-			Grapchics.desenhaTTF(infoMonstro.getElementosAtuais(), tamanhoNome+2, linhaItem, 
-			infoMonstro.getCorDoElemento(infoMonstro.getElementosAtuais()));
-			
-			Grapchics.desenhaTTF(")", tamanhoNome+tamanhoElementos+2, linhaItem++, Grapchics.BRANCO_CLARO);
+			TeamDescription.desenhaMonstroElementos(infoMonstro, linhaItem, nomeMonstro);
+			linhaItem++;
         }
     }
 	

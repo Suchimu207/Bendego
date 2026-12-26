@@ -50,11 +50,12 @@ public final class BattleAction {
 		if (usuario == null || habilidade == null) return false;
 		
 		if (habilidade.getTipoHabilidade() == Skills.TipoHabilidade.ESPECIAL || 
-		habilidade.getTipoHabilidade() == Skills.TipoHabilidade.DEFENSIVA) return true;
+		habilidade.getTipoHabilidade() == Skills.TipoHabilidade.DEFENSIVA || habilidade.getTipoHabilidade() == Skills.TipoHabilidade.NEUTRO) return true;
 		
 		int precisaoBase = habilidade.getPrecisaoBase();
 		int precisaoAtual = habilidade.getPrecisaoAtual();
 		
+		if (precisaoAtual >= 100) return true;
 		if (precisaoBase <= 0 || precisaoAtual <= 0) return false;
 		
 		int roll = random.nextInt(100) + 1;

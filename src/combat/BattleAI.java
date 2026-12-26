@@ -39,6 +39,8 @@ public final class BattleAI {
         Monsters monstroInimigo = unidadeAtual.getMonstro();
 		if (monstroInimigo == null) return;
 		
+		if (monstroInimigo.getVidaAtualCombate() <= 0) return;
+		
 		if (monstroInimigo.getEstaminaAtualCombate() <= 0){
 			recarregarEnergiaUsuário(monstroInimigo);
 			return;

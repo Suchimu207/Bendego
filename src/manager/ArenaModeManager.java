@@ -66,6 +66,18 @@ public class ArenaModeManager {
 		
 		Effects statusDano100 = new Effects("APPLY_STATUS", 1, 28, 100, 1);
 		buffs.add(statusDano100);
+		
+		Effects statusBenção = new Effects("APPLY_STATUS", 1, 33, 100, 2);
+		buffs.add(statusBenção);
+		
+		Effects imunAtordoamento = new Effects("APPLY_STATUS", 1, 7, 100, 3);
+		buffs.add(imunAtordoamento);
+		
+		Effects imunTontura = new Effects("APPLY_STATUS", 1, 9, 100, 3);
+		buffs.add(imunTontura);
+		
+		Effects reflexãoDano = new Effects("APPLY_STATUS", 1, 34, 100, 3);
+		buffs.add(reflexãoDano);
 	}
 	
 	// ==================== GETTERS ====================

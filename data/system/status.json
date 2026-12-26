@@ -226,5 +226,11 @@
     "nome": "Raízes",
     "tipo": "NEGATIVE",
     "subtipo": "DOT"
-  }
+  },
+  {
+    "id": 38,
+    "nome": "Vazamento de estamina",
+    "tipo": "NEGATIVE",
+    "subtipo": "DOT"
+  },
 ]

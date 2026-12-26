@@ -17,6 +17,7 @@ import util.Audio;
 import util.GameState;
 import util.Grapchics;
 import util.Input;
+import util.description.TeamDescription;
 
 import world.Maps;
 
@@ -55,6 +56,9 @@ public class AssemblyMode implements GameState{
 	private SubEstadosAssembleia subEstadoAtual;
 	private Battle batalhaAtual;
 	private boolean dificuldade;
+	private boolean vitoria, bonusAliadosVivos;
+	
+	private int ganhoReputação;
 	
     public AssemblyMode(){
 		this.batalhaAtual = null;
@@ -74,6 +78,8 @@ public class AssemblyMode implements GameState{
 		
 		if (subEstadoAtual == null){
 			desenhaEntrada();
+		}else if (subEstadoAtual == SubEstadosAssembleia.RECOMPENSA){
+			desenhaRecompensa();
 		}
 		
 		Grapchics.atualizarTela();
@@ -141,6 +147,11 @@ public class AssemblyMode implements GameState{
 				Terminal.mudarEstado(this.batalhaAtual);
 			}
 		}
+		
+		if (subEstadoAtual == SubEstadosAssembleia.RECOMPENSA){
+			Player.aumentarReputação(ganhoReputação);		
+			subEstadoAtual = null;
+		}
 	}
 	
 	private void teclaShift(){
@@ -173,7 +184,7 @@ public class AssemblyMode implements GameState{
 		Grapchics.desenhaTTF("Enter: Aceitar desafio", 0, linhaAtual++, Grapchics.PRETO_CLARO);
 		
 		Grapchics.desenhaTela("____________________", 0, linhaAtual++, Grapchics.PRETO_CLARO);
-		Grapchics.desenhaTTF("Reputação: "+Player.getReputaçãoAtual(), 0, linhaAtual++, Grapchics.BRANCO_CLARO);
+		Grapchics.desenhaTTF("Reputação atual: "+Player.getReputaçãoAtual(), 0, linhaAtual++, Grapchics.BRANCO_CLARO);
 		Grapchics.desenhaTela("____________________", 0, linhaAtual++, Grapchics.PRETO_CLARO);
 		linhaAtual+=5;
 		
@@ -232,7 +243,9 @@ public class AssemblyMode implements GameState{
 				
 				if (monstroEquipe != null){
 					nomeMonstroExibido = monstroEquipe.getNomeMonstro()+" Nv"+monstroEquipe.getNivelAtual();
-					Grapchics.desenhaTTF(nomeMonstroExibido, 0, linhaAtual++, Grapchics.BRANCO_CLARO);
+					Grapchics.desenhaTTF(nomeMonstroExibido, 0, linhaAtual, Grapchics.BRANCO_CLARO);
+					TeamDescription.desenhaMonstroElementos(monstroEquipe, linhaAtual, nomeMonstroExibido);
+					linhaAtual++;
 				}else{
 					Grapchics.desenhaTTF("[Vazio]", 0, linhaAtual++, Grapchics.PRETO_CLARO);
 				}
@@ -242,6 +255,20 @@ public class AssemblyMode implements GameState{
 		if (Input.getCursorY() <= 0 || Input.getCursorY() > 2){
 			Input.setCursorY(1);
 		}
+	}
+	
+	private void desenhaRecompensa(){
+		int linhaAtual = 0;
+		
+		Grapchics.desenhaCentroTTF("Assembleia - Resultados", linhaAtual++, Grapchics.BRANCO_CLARO);
+		linhaAtual++;
+		
+		Grapchics.desenhaTTF("Enter: Aceitar recompensa", 0, linhaAtual++, Grapchics.PRETO_CLARO);
+		
+		Grapchics.desenhaTela("____________________", 0, linhaAtual++, Grapchics.PRETO_CLARO);
+		Grapchics.desenhaTTF(">>Reputação final: +"+ganhoReputação+".", 0, linhaAtual++, Grapchics.BRANCO_CLARO);
+		if (bonusAliadosVivos) Grapchics.desenhaTTF("Aliados vivos: +"+20+".", 0, linhaAtual++, Grapchics.BRANCO_CLARO);
+		Grapchics.desenhaTela("____________________", 0, linhaAtual++, Grapchics.PRETO_CLARO);
 	}
 	
 	// ==================== MÉTODOS AUXILIARES ====================
@@ -254,15 +281,30 @@ public class AssemblyMode implements GameState{
 			}
 			
 			if (this.batalhaAtual.verificarVitória()){
-				Player.aumentarReputação(20);
+				this.vitoria = true;
+				this.bonusAliadosVivos = true;
+				subEstadoAtual = SubEstadosAssembleia.RECOMPENSA;
 			}else{
-				Player.aumentarReputação(10);
-			}
+				this.vitoria = false;
+				this.bonusAliadosVivos = false;
+				subEstadoAtual = SubEstadosAssembleia.RECOMPENSA;
+			}				
 			
+			this.gerarRecompensa();
 			this.batalhaAtual.resetarVitória();
 			this.batalhaAtual = null;
 			Input.resetarCursor();
 		}
+	}
+	
+	private void gerarRecompensa(){
+		if (vitoria){
+			if (dificuldade){
+				ganhoReputação = 30;
+			}else ganhoReputação = 20;
+			
+			if (bonusAliadosVivos) ganhoReputação += 20;
+		}else ganhoReputação = 10;
 	}
 	
 	private Troop gerarTropaDesafio(boolean dificuldade){
@@ -317,7 +359,7 @@ public class AssemblyMode implements GameState{
 			
 			int nivelFinal = Math.min(Math.max(1, nivelAlvo), monstroCopia.getNivelMaximo());
 			
-			Troop.Inimigo inimigo = new Troop.Inimigo(monstroCopia, nivelFinal, false);
+			Troop.Inimigo inimigo = new Troop.Inimigo(monstroCopia, nivelFinal, false, true);
 			
 			monstroCopia.limparHabilidadesAtivas();
 			

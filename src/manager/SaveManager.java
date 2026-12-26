@@ -227,8 +227,8 @@ public final class SaveManager {
 		
 		int nivelSalvo = jsonMonstro.optInt("nivelAtual", monstro.getNivelAtual());
 		int deltaNivel = nivelSalvo - monstro.getNivelAtual();
-		if (deltaNivel > 0) monstro.subirNivel(deltaNivel);
-
+		if (deltaNivel > 0) monstro.subirNivel(deltaNivel, true);
+		
 		monstro.setExpAtual(jsonMonstro.optInt("expAtual", 0));
 		monstro.setMonstroFavorito(jsonMonstro.optBoolean("favorito", false));
 

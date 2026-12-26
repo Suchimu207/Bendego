@@ -8,13 +8,13 @@ public class Troop {
         private final Monsters monstro;
         private final int nivel;
 		
-        public Inimigo(Monsters monstro, int nivel, boolean isCopia){
+        public Inimigo(Monsters monstro, int nivel, boolean isCopia, boolean desloqueioHab){
             this.monstro = monstro;
 			
 			if (nivel <= 0) nivel = 1;
             this.nivel = nivel;
 			
-			if (!isCopia) this.monstro.subirNivel(this.nivel-1);
+			if (!isCopia) this.monstro.subirNivel(this.nivel-1, desloqueioHab);
         }
 		
         public Monsters getMonstroTropa(){ 
@@ -38,13 +38,13 @@ public class Troop {
         this.exp = exp;
         this.ouro = ouro;
     }
-
+	
     public Troop(Troop troopRequerida){
         this.id = troopRequerida.getId();
 		this.nomeTropa = troopRequerida.getNomeTropa();
         this.inimigos = new ArrayList<>();
         for (Inimigo i : troopRequerida.getInimigos()){
-            this.inimigos.add(new Inimigo(i.getMonstroTropa(), i.getNivel(), true));
+            this.inimigos.add(new Inimigo(i.getMonstroTropa(), i.getNivel(), true, true));
         }
         this.exp = troopRequerida.getExp();
         this.ouro = troopRequerida.getOuro();

@@ -10,6 +10,8 @@ public class StatusLent extends StatusBase {
 	private int duraçãoBase, duraçãoAtual;
 	private boolean isAtivo;
 	
+	private int speedRemovida;
+	
     public StatusLent(StatusData dados){
         super(dados);
 		this.duraçãoBase = 0;
@@ -26,13 +28,14 @@ public class StatusLent extends StatusBase {
 		this.isAtivo = true;
 		
 		int speedAtualCombate = alvo.getSpeedAtualCombate();
-		int speedNerfada = (int) Math.ceil(speedAtualCombate * 0.75);
-		
-		alvo.setSpeedAtualCombate(speedNerfada);
+        int valorRemovido = (int) Math.ceil(speedAtualCombate * 0.25);
+        this.speedRemovida = valorRemovido;
+        
+        alvo.setSpeedAtualCombate(speedAtualCombate - valorRemovido);
 		
 		alvo.receberStatus(this);
     }
-
+	
     @Override
     public void checar(Monsters alvo){
 		if (duraçãoAtual <= 0) return;
@@ -44,7 +47,8 @@ public class StatusLent extends StatusBase {
 		
 		if (duraçãoAtual <= 0){
 			isAtivo = false;
-			alvo.setSpeedAtualCombate(alvo.getSpeedAtual());
+			int speedAtual = alvo.getSpeedAtualCombate();
+            alvo.setSpeedAtualCombate(speedAtual+this.speedRemovida);
 		}
 	}
 	

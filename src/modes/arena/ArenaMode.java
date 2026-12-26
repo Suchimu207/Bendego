@@ -5,6 +5,7 @@ import main.Terminal;
 import bestiary.*;
 import combat.Battle;
 import combat.effects.Effects;
+import combat.status.StatusBase;
 
 import main.inventory.Inventory;
 import main.Terminal;
@@ -13,11 +14,13 @@ import main.Shop;
 
 import manager.ArenaModeManager;
 import manager.MonstersManager;
+import manager.StatusManager;
 
 import util.Audio;
 import util.GameState;
 import util.Grapchics;
 import util.Input;
+import util.description.TeamDescription;
 
 import world.Maps;
 
@@ -37,7 +40,8 @@ import java.awt.Color;
 public class ArenaMode implements GameState{
 	private enum SubEstadosArena{
 		TORNEIO("Torneio"),
-		RECOMPENSA("Recompensa");
+		RECOMPENSA("Recompensa"),
+		BONUS("Bônus");
 		
 		private final String nome;
 		
@@ -56,6 +60,7 @@ public class ArenaMode implements GameState{
 	private Map<Integer, Tournament> torneios;
 	private List<Effects> buffs;
 	private List<Effects> buffsAtuais;
+	private Effects buffGanho;
 	private Tournament torneioAtual;
 	
 	private int torneioSelecionado = 0;
@@ -91,8 +96,10 @@ public class ArenaMode implements GameState{
 			desenhaTorneioAtual();
 		}else if (subEstadoAtual == SubEstadosArena.RECOMPENSA){
 			desenhaRecompensa();
+		}else if (subEstadoAtual == SubEstadosArena.BONUS){
+			desenhaBônus();
 		}
-	
+		
 		Grapchics.atualizarTela();
 	}
 	
@@ -154,19 +161,29 @@ public class ArenaMode implements GameState{
 					Input.setCursorY(rodadaAtual);
 				}
             }
-        }else if (subEstadoAtual == SubEstadosArena.TORNEIO){
-			if (rodadaBuff == 3){
-				adicionarBuff();
-				rodadaBuff = 0;
+        }else{
+			switch (subEstadoAtual){
+				case TORNEIO:
+					if (this.rodadaBuff == 3){
+						buffGanho = adicionarBuff();
+						subEstadoAtual = SubEstadosArena.BONUS;
+						break;
+					}
+					this.batalhaAtual = new Battle(torneioAtual.getBatalha(rodadaAtual), buffsAtuais);
+					
+					Terminal.setEstadoAnterior(this);
+					Terminal.mudarEstado(this.batalhaAtual);
+				break;
+				case RECOMPENSA:
+					subEstadoAtual = null;
+					torneioAtual = null;
+					Input.resetarCursor();
+				break;
+				case BONUS:
+					this.rodadaBuff = 0;
+					subEstadoAtual = SubEstadosArena.TORNEIO;
+				break;
 			}
-			this.batalhaAtual = new Battle(torneioAtual.getBatalha(rodadaAtual), buffsAtuais);
-			
-			Terminal.setEstadoAnterior(this);
-			Terminal.mudarEstado(this.batalhaAtual);
-        }else if (subEstadoAtual == SubEstadosArena.RECOMPENSA){
-			subEstadoAtual = null;
-			torneioAtual = null;
-			Input.resetarCursor();
 		}
 	}
 	
@@ -174,21 +191,23 @@ public class ArenaMode implements GameState{
 	}
 	
 	private void teclaInventário(){
-		if (this.subEstadoAtual == SubEstadosArena.TORNEIO){
+		if (this.subEstadoAtual == SubEstadosArena.TORNEIO && this.rodadaBuff != 3){
             this.subEstadoAtual = null;
 			buffsAtuais.clear();
             Input.resetarCursor();
             Input.setCursorY(4);
         }else{
+			if (this.rodadaBuff == 3) return;
 			Terminal.setEstadoAnterior(this);
 			Terminal.mudarEstado(new Inventory());
         }
 	}
 	
 	private void teclaEsc(){
-		this.subEstadoAtual = null;
-		this.torneioSelecionado = -1;
-        Terminal.mudarEstado(new Maps());
+		if (subEstadoAtual == null){
+			this.torneioSelecionado = -1;
+			Terminal.mudarEstado(new Maps());
+		}
 	}
 	
 	// ==================== DESENHO ====================
@@ -244,7 +263,9 @@ public class ArenaMode implements GameState{
 			
 			if (monstroEquipe != null){
 				nomeMonstroExibido = monstroEquipe.getNomeMonstro()+" Nv"+monstroEquipe.getNivelAtual();
-				Grapchics.desenhaTTF(nomeMonstroExibido, 0, linhaAtual++, Grapchics.BRANCO_CLARO);
+				Grapchics.desenhaTTF(nomeMonstroExibido, 0, linhaAtual, Grapchics.BRANCO_CLARO);
+				TeamDescription.desenhaMonstroElementos(monstroEquipe, linhaAtual, nomeMonstroExibido);
+				linhaAtual++;
 			}else{
 				Grapchics.desenhaTTF("[Vazio]", 0, linhaAtual++, Grapchics.PRETO_CLARO);
 			}
@@ -273,8 +294,10 @@ public class ArenaMode implements GameState{
 		
 		linhaAtual++;
 		
-        Grapchics.desenhaTTF("E: Voltar", 0, linhaAtual++, Grapchics.PRETO_CLARO);
-        Grapchics.desenhaTTF("Enter: Iniciar Rodada", 0, linhaAtual++, Grapchics.PRETO_CLARO);
+        if (this.rodadaBuff != 3) Grapchics.desenhaTTF("E: Voltar", 0, linhaAtual++, Grapchics.PRETO_CLARO);
+        if (this.rodadaBuff == 3){
+			Grapchics.desenhaTTF("Enter: Pegar bônus", 0, linhaAtual++, Grapchics.PRETO_CLARO);
+		}else Grapchics.desenhaTTF("Enter: Iniciar Rodada", 0, linhaAtual++, Grapchics.PRETO_CLARO);			
 		
         Grapchics.desenhaTela("____________________", 0, linhaAtual++, Grapchics.PRETO_CLARO);
 		
@@ -289,25 +312,16 @@ public class ArenaMode implements GameState{
 			int tamanhoTexto = infoTropa.length();
 			
 			if (Input.getCursorY() == i){
-				if (rodadaBônus == 3 && rodadaBuff == 3){
-					Grapchics.desenhaTTF("[???]", 0, linhaAtual++, Grapchics.AMARELO_CLARO);
-					Grapchics.desenhaTTF(infoTropa, 0, linhaAtual++, Grapchics.BRANCO_CLARO);
-					rodadaBônus = 0;
+				if (this.rodadaBuff == 3){
+					String infoRodadaBônus = "Rodada "+i+":"+"[???]";
+					int tamanhoTextoBônus = infoRodadaBônus.length();
+					Grapchics.desenhaTTF(infoRodadaBônus, 0, linhaAtual, Grapchics.BRANCO_CLARO);
+					Grapchics.desenhaTela((char)17, tamanhoTextoBônus+1, linhaAtual++, Grapchics.AMARELO_CLARO);
 					continue;
-				}
-				
-				if (rodadaBônus == 3 && rodadaBuff != 3){
-					Grapchics.desenhaTTF("[???]", 0, linhaAtual++, Grapchics.BRANCO_CLARO);
-					rodadaBônus = 0;
 				}
 				Grapchics.desenhaTTF(infoTropa, 0, linhaAtual, Grapchics.AMARELO_CLARO);
 				Grapchics.desenhaTela((char)17, tamanhoTexto+1, linhaAtual++, Grapchics.AMARELO_CLARO);
 			}else{
-				if (rodadaBônus == 3){
-					Grapchics.desenhaTTF("[???]", 0, linhaAtual++, Grapchics.BRANCO_CLARO);
-					rodadaBônus = 0;
-				}
-				
 				Grapchics.desenhaTTF(infoTropa, 0, linhaAtual++, Grapchics.BRANCO_CLARO);
 			}
         }
@@ -321,20 +335,41 @@ public class ArenaMode implements GameState{
 		Grapchics.desenhaCentroTTF(monstroDesbloqueado.getNomeMonstro(), 11, Grapchics.BRANCO_CLARO);
 	}
 	
+	private void desenhaBônus(){
+		if (buffGanho == null) return;
+		
+		StatusBase status = StatusManager.getStatusPorId(buffGanho.getValor());
+		String nomeBuff = (status != null) ? status.getNome() : "Bônus #" + buffGanho.getValor();
+		int turnos = buffGanho.getTurnos();
+		
+		Grapchics.desenhaCentroTTF("Bônus obtido!!", 6, Grapchics.AMARELO_CLARO);
+		Grapchics.desenhaCentroTTF(nomeBuff, 11, Grapchics.VERDE_CLARO);
+		
+		String duraçãoTexto = "Duração: "+turnos;
+		String turnosTexto = turnos >= 2 ? " turnos" : " turno";
+		duraçãoTexto += turnosTexto;
+		
+		Grapchics.desenhaCentroTTF(duraçãoTexto, 13, Grapchics.BRANCO_CLARO);
+		
+		Grapchics.desenhaCentroTTF("[ENTER]: Continuar.", 16, Grapchics.AMARELO_CLARO);
+	}
+	
 	// ==================== MÉTODOS AUXILIARES ====================
 	
-	private void adicionarBuff(){
+	private Effects adicionarBuff(){
 		List<Effects> buffsGlobais = ArenaModeManager.getBuffs();
-		if (buffsGlobais == null || buffsGlobais.size() <= 0) return;
+		if (buffsGlobais == null || buffsGlobais.size() <= 0) return null;
 		
+		Effects efeito = null;
 		for (int i = 0; i <= buffsGlobais.size(); i++){
 			int id = random.nextInt(buffsGlobais.size());
-			Effects efeito = buffsGlobais.get(id);
+			efeito = buffsGlobais.get(id);
 			if (!buffsAtuais.contains(efeito)){
 				buffsAtuais.add(efeito);
 				break;
 			}
 		}
+		return efeito;
 	}
 	
 	private void torneioVencido(){

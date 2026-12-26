@@ -94,6 +94,8 @@ public final class StatusManager {
 			case 34: return new StatusDamageReflection(dados, 25);
 			case 35: return new StatusDamageReflection(dados, 50);
 			case 36: return new StatusDamageReflection(dados, 100);
+			case 37: return new StatusRoots(dados);
+			case 38: return new StatusVazSta(dados);
             default: return null;
         }
 	}

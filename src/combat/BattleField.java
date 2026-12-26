@@ -228,6 +228,7 @@ public final class BattleField {
 		linhaAtual = linhaInicial;
 		
 		desenhaBarraActionValue();
+		Grapchics.desenhaTTF("ESC: Pausar", 0, linhaAtual++, Grapchics.PRETO_CLARO);
 		if (!aguardandoAliado){
 			if (selecionarAlvo){
 				Grapchics.desenhaTTF("Q: Voltar", 0, linhaAtual++, Grapchics.PRETO_CLARO);
@@ -301,6 +302,8 @@ public final class BattleField {
 	}
 	
 	private void desenhaEfetividade(){
+		if (skillUsada == null) return;
+		
 		if (resultadoAção.getEfetividade() == BattleActionResult.NÃO_EFETIVO){
 			Grapchics.desenhaTTF(">>", 0, linhaAtual, Grapchics.BRANCO_CLARO);
 			Grapchics.desenhaTTF("Não efetivo...", 2, linhaAtual++, Grapchics.PRETO_CLARO);
@@ -466,13 +469,14 @@ public final class BattleField {
 		boolean isAlvo = (unidadeAlvo != null && unidadeAlvo.isAlvo());
 		
 		Color corTexto = (unidadeAtual || isAlvo) ? Grapchics.BRANCO_CLARO : Grapchics.PRETO_CLARO;
-		Color corNome = unidadeAtual ? Grapchics.AMARELO_CLARO : Grapchics.PRETO_CLARO;
 		
-		if (!unidadeAtual && isAlvo){
-			Grapchics.desenhaTela((char) 25, x+4, y-1, Grapchics.AMARELO_CLARO);
+		if (aguardandoAliado || aguardandoInimigo){
+			if (!unidadeAtual && isAlvo) Grapchics.desenhaTela((char) 25, x+2, y-1, Grapchics.AMARELO_CLARO);
 		}
 		
-		Grapchics.desenhaTTF(monstro.getNomeMonstro(), x, y, corNome);
+		if (unidadeAtual){
+			Grapchics.desenhaTela("(-.-)", x, y, Grapchics.AMARELO_CLARO);
+		}else Grapchics.desenhaTela("(._.)", x, y, Grapchics.PRETO_CLARO);
 		
 		// ====================
 		
@@ -534,7 +538,7 @@ public final class BattleField {
 		int x = 0;
 		int y = 0;
 		
-		monstrosAlvos.clear();
+		limparAlvos(true);
 		
 		switch(tipoAlvo){
 			case INIMIGO_UNICO:
@@ -547,11 +551,14 @@ public final class BattleField {
 			monstroSelecionado = inimigos.get(Input.getCursorX());
 			if (monstroSelecionado == null) return;
 			
+			BattleUnit unidadeAlvo = turno.getUnidadePorMonstro(monstroSelecionado);
+			if (unidadeAlvo != null) unidadeAlvo.setAlvo(true);
+			
 			monstrosAlvos.add(monstroSelecionado);
 			
-			Grapchics.desenhaTela((char) 25, x+4, y - 1, Grapchics.AMARELO_CLARO);
-			Grapchics.desenhaTTF(monstroSelecionado.getNomeMonstro(), x, y, 
-			Grapchics.AMARELO_CLARO);
+			Grapchics.desenhaTela((char) 25, x+2, y - 1, Grapchics.AMARELO_CLARO);
+			Grapchics.desenhaTela("(._.)", x, y, 
+			Grapchics.BRANCO_CLARO);
 			break;
 			
 			case ALIADO_UNICO:
@@ -566,41 +573,18 @@ public final class BattleField {
 			
 			monstrosAlvos.add(monstroSelecionado);
 			
-			Grapchics.desenhaTela((char) 25, x+4, y - 1, Grapchics.AMARELO_CLARO);
-			Grapchics.desenhaTTF(monstroSelecionado.getNomeMonstro(), x, y, 
-			Grapchics.AMARELO_CLARO);
+			Grapchics.desenhaTela((char) 25, x+2, y - 1, Grapchics.AMARELO_CLARO);
+			Grapchics.desenhaTela("(U.u)", x, y, 
+			Grapchics.BRANCO_CLARO);
 			break;
-			
-			case USUARIO:
-            monstroSelecionado = turno.getUnidadeJogadorAtual().getMonstro();
-			if (monstroSelecionado == null) return;
-			
-			monstrosAlvos.add(monstroSelecionado);
-			
-			int indiceAliado = -1;
-			int contadorValidos = 0;
-			for (int i = 0; i < maxAliados; i++){
-				if (aliados[i] != null){
-					if (aliados[i] == monstroSelecionado){
-						indiceAliado = contadorValidos;
-						break;
-					}
-					contadorValidos++;
-				}
-			}
-			
-			if (indiceAliado != -1 && indiceAliado < posiçõesAliadosX.size()){
-				x = posiçõesAliadosX.get(indiceAliado);
-				y = posiçõesAliadosY.get(indiceAliado);
-				
-				Grapchics.desenhaTela((char) 25, x + 4, y - 1, Grapchics.AMARELO_CLARO);
-			}
-            break;
 			
 			case INIMIGO_AREA:
             for (int i = 0; i < posiçõesInimigosX.size(); i++){
-                Grapchics.desenhaTela((char) 25, posiçõesInimigosX.get(i)+4, 
+                Grapchics.desenhaTela((char) 25, posiçõesInimigosX.get(i)+2,
 				posiçõesInimigosY.get(i)-1, Grapchics.AMARELO_CLARO);
+				
+				Grapchics.desenhaTela("(._.)", posiçõesInimigosX.get(i), posiçõesInimigosY.get(i), 
+				Grapchics.BRANCO_CLARO);
             }
 			
 			for (Monsters m : inimigos){
@@ -610,8 +594,11 @@ public final class BattleField {
 			
 			case ALIADO_AREA:
             for (int i = 0; i < posiçõesAliadosX.size(); i++){
-                Grapchics.desenhaTela((char) 25, posiçõesAliadosX.get(i)+4, 
+                Grapchics.desenhaTela((char) 25, posiçõesAliadosX.get(i)+2, 
 				posiçõesAliadosY.get(i)-1, Grapchics.AMARELO_CLARO);
+				
+				Grapchics.desenhaTela("(U.u)", posiçõesAliadosX.get(i), posiçõesAliadosY.get(i), 
+				Grapchics.BRANCO_CLARO);
             }
 			
 			for (Monsters m : aliados){
@@ -621,11 +608,11 @@ public final class BattleField {
 			
 			case CAMPO:
             for (int i = 0; i < posiçõesInimigosX.size(); i++){
-				Grapchics.desenhaTela((char) 25, posiçõesInimigosX.get(i)+4, 
+				Grapchics.desenhaTela((char) 25, posiçõesInimigosX.get(i)+2, 
 				posiçõesInimigosY.get(i)-1, Grapchics.AMARELO_CLARO);
 			}				
             for (int i = 0; i < posiçõesAliadosX.size(); i++){
-				Grapchics.desenhaTela((char) 25, posiçõesAliadosX.get(i)+4, 
+				Grapchics.desenhaTela((char) 25, posiçõesAliadosX.get(i)+2, 
 				posiçõesAliadosY.get(i)-1, Grapchics.AMARELO_CLARO);
 			}
 			
@@ -976,36 +963,12 @@ public final class BattleField {
             return;
         }
         
+		Monsters usuario = turno.getUnidadeJogadorAtual().getMonstro();
+		if (usuario.getVidaAtualCombate() <= 0) return;
+		
         if (selecionarAlvo && !monstrosAlvos.isEmpty() && skillSelecionada != null){
-            Monsters usuario = turno.getUnidadeJogadorAtual().getMonstro();
-			
             if (BattleAction.verificarCustoHabilidade(usuario, skillSelecionada)){
-				for (Monsters alvo : monstrosAlvos){
-					BattleUnit unidadeAlvo = turno.getUnidadePorMonstro(alvo);
-					if (unidadeAlvo != null) unidadeAlvo.setAlvo(true);
-				}
-				
-				resultadoAção = BattleAction.executarHabilidade(usuario, monstrosAlvos, skillSelecionada, turno);
-				
-				if (!this.resultadoAção.isAcerto()) Audio.tocarSom("Miss", 0.1f);
-				if (this.resultadoAção.isAcerto() && this.resultadoAção.getDanoRealizado() > 0) Audio.tocarSom("Damage", 0.1f);
-				
-                int danoRealizado = resultadoAção.getDanoRealizado();
-				String nomeMonstro = usuario.getNomeMonstro() + " usou ";
-				Skills ultimaSkill = skillSelecionada;
-				skillSelecionada = null;
-				
-				String dano = null;
-				if (danoRealizado > 0) dano = ">>Causou " + danoRealizado + " de dano.";
-				
-				String danoRefletido = null; 
-				if (this.resultadoAção.getDanoRefletido() > 0){
-					danoRefletido = ">>Alvo refletiu "+this.resultadoAção.getDanoRefletido()+" de dano.";
-				}
-				
-				if (especialAtivo) especialAtivo = false;
-				selecionarAlvo = false;
-				batalha.exibirMensagemAliado(nomeMonstro, ultimaSkill, dano, danoRefletido);
+				montarExecuçãoHabilidade(usuario, skillSelecionada);
             }
         }
     }
@@ -1013,8 +976,10 @@ public final class BattleField {
 	protected void recarregarEnergiaUsuário(){		
         if (!turno.isAguardandoTurno() || !turno.isTurnoJogador()) return;
         if (turno.getUnidadeJogadorAtual() == null) return;
-        Monsters usuario = turno.getUnidadeJogadorAtual().getMonstro();
         
+		Monsters usuario = turno.getUnidadeJogadorAtual().getMonstro();
+        if (usuario.getVidaAtualCombate() <= 0) return;
+		
         BattleAction.recarregarEnergia(usuario);
 		if (selecionarAlvo) selecionarAlvo = false;
 		skillUsada = null;
@@ -1033,19 +998,53 @@ public final class BattleField {
 		}
 		
 		if (!turno.isAguardandoTurno() || !turno.isTurnoJogador()) return;
-		if (skillEspecial == null || selecionarAlvo) return;
+		if (!especialAtivo || skillEspecial == null) return;
 		if (turno.getUnidadeJogadorAtual() == null) return;
 		
-		skillSelecionada = skillEspecial;
-		
-		Audio.tocarSom("Special", 0.1f);
-		
 		if (!selecionarAlvo && especialAtivo){
-            selecionarAlvo = true;
+			skillSelecionada = skillEspecial;
+			selecionarAlvo = true;
+			Audio.tocarSom("Special", 0.1f);
+			return;
+        }
+		
+		Monsters usuario = turno.getUnidadeJogadorAtual().getMonstro();
+		if (usuario.getVidaAtualCombate() <= 0) return;
+		
+		if (selecionarAlvo && !monstrosAlvos.isEmpty()){
+			montarExecuçãoHabilidade(usuario, skillEspecial);
+			especialAtivo = false;
         }
 	}
 	
 	// ==================== MÉTODOS AUXILIARES ====================
+	
+	private void montarExecuçãoHabilidade(Monsters usuario, Skills habilidade){
+		for (Monsters alvo : monstrosAlvos){
+			BattleUnit unidadeAlvo = turno.getUnidadePorMonstro(alvo);
+			if (unidadeAlvo != null) unidadeAlvo.setAlvo(true);
+		}
+		
+		this.resultadoAção = BattleAction.executarHabilidade(usuario, monstrosAlvos, habilidade, turno);
+		
+		if (!this.resultadoAção.isAcerto()) Audio.tocarSom("Miss", 0.1f);
+		if (this.resultadoAção.isAcerto() && this.resultadoAção.getDanoRealizado() > 0) Audio.tocarSom("Damage", 0.1f);
+		
+		int danoRealizado = this.resultadoAção.getDanoRealizado();
+		String nomeMonstro = usuario.getNomeMonstro() + " usou ";
+		Skills ultimaSkill = habilidade;
+		
+		String dano = null;
+		if (danoRealizado > 0) dano = ">>Causou " + danoRealizado + " de dano.";
+		
+		String danoRefletido = null; 
+		if (this.resultadoAção.getDanoRefletido() > 0){
+			danoRefletido = ">>Alvo refletiu "+this.resultadoAção.getDanoRefletido()+" de dano.";
+		}
+	
+		selecionarAlvo = false;
+		batalha.exibirMensagemAliado(nomeMonstro, ultimaSkill, dano, danoRefletido);
+	}
 	
 	private void verificarMonstros(){
 		maxInimigos = inimigos.size();
@@ -1061,7 +1060,7 @@ public final class BattleField {
 		}
 		
 		for (int i = 0; i <= maxAliados-1; i++){
-			if(aliados[i] == null) continue;
+			if (aliados[i] == null) continue;
 			
 			if (aliados[i].getVidaAtualCombate() <= 0){
 				aliadosDerrotados[i] = aliados[i];
@@ -1147,6 +1146,15 @@ public final class BattleField {
 	private boolean todosAliadosDerrotados(){
         for (Monsters monstro : aliados){
             if (monstro != null && monstro.getVidaAtualCombate() > 0){
+                return false;
+            }
+        }
+        return true;
+    }
+	
+	protected boolean todosAliadosVivos(){
+        for (Monsters monstro : aliados){
+            if (monstro != null && monstro.getVidaAtualCombate() <= 0){
                 return false;
             }
         }
@@ -1241,6 +1249,15 @@ public final class BattleField {
 	}
 	
 	// ==================== OUTROS ====================
+	
+	protected void limparAlvos(boolean seta){
+		if (!seta) this.selecionarAlvo = false;
+		for (Monsters alvo : monstrosAlvos){
+			BattleUnit unidadeAlvo = turno.getUnidadePorMonstro(alvo);
+			if (unidadeAlvo != null) unidadeAlvo.setAlvo(false);
+		}
+		this.monstrosAlvos.clear();
+	}
 	
 	protected void setSelecionarAlvo(boolean selecionarAlvo){
 		this.selecionarAlvo = selecionarAlvo;

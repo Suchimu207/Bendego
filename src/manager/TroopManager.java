@@ -1,6 +1,7 @@
 package manager;
 
 import bestiary.Monsters;
+import bestiary.Skills;
 import bestiary.Troop;
 
 import java.util.Arrays;
@@ -52,12 +53,35 @@ public final class TroopManager {
                     JSONObject inimigoObj = inimigosArray.getJSONObject(j);
                     int idMonstro = inimigoObj.getInt("idMonstro");
                     int nivel = inimigoObj.getInt("nivel");
-       			
+					boolean desloqueioHab = true;
+					
 					Monsters monstroRequerido = MonstersManager.getMonstro(idMonstro);
 					if (monstroRequerido == null) throw new IllegalArgumentException("Monstro_"+idMonstro+" é nulo.");
+					
 					monstroCarregado = new Monsters(monstroRequerido);
 					
-                    Troop.Inimigo inimigo = new Troop.Inimigo(monstroCarregado, nivel, false);
+					JSONArray habilidadesArray = inimigoObj.optJSONArray("habilidades");
+					if (habilidadesArray != null){
+						monstroCarregado.limparHabilidadesAtivas();
+						desloqueioHab = false;
+						for (int q = 0; q < habilidadesArray.length(); q++){
+							if (q >= monstroCarregado.getQuantidadeMaxSlotsHabilidade()) break;
+							
+							JSONObject habInfo = habilidadesArray.getJSONObject(q);
+							int idHabilidade = habInfo.optInt("id", 0);
+							
+							Skills habilidadeEncontrada = SkillsManager.getSkillsExistentes().get(idHabilidade);
+							if (habilidadeEncontrada != null){
+								Skills skillAtual = new Skills(habilidadeEncontrada);
+								if (monstroCarregado.isHabilidadeAtiva(skillAtual) || 
+								monstroCarregado.isHabilidadeEspecial(skillAtual)) continue;
+								
+								monstroCarregado.adicionarHabilidadeAtiva(skillAtual);
+							}
+						}
+					}
+					
+                    Troop.Inimigo inimigo = new Troop.Inimigo(monstroCarregado, nivel, false, desloqueioHab);
                     listaInimigos.add(inimigo);
                 }
 				
@@ -80,6 +104,6 @@ public final class TroopManager {
     public static Troop getTroop(int id){
         return tropasExistentes.get(id);
     }
-	
+		
 	//===
 }

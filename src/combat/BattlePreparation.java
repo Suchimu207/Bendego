@@ -7,6 +7,7 @@ import bestiary.Troop;
 
 import util.Grapchics;
 import util.Input;
+import util.description.TeamDescription;
 
 import java.util.Arrays;
 import java.util.ArrayList;
@@ -56,7 +57,7 @@ public final class BattlePreparation {
 			
 			Grapchics.desenhaTTF(nomeMonstro,0,linhaAtual,Grapchics.BRANCO_CLARO);
 			
-			desenhaMonstroElementos(monstro, linhaAtual, nomeMonstro);
+			TeamDescription.desenhaMonstroElementos(monstro, linhaAtual, nomeMonstro);
 			linhaAtual++;
 		}
 		
@@ -102,13 +103,13 @@ public final class BattlePreparation {
 					batalhaAtiva.setMonstroMostrado(null);
 					
 					Grapchics.desenhaTTF(nomeMonstroExibido, 0, linhaAtual, Grapchics.AMARELO_CLARO);
-					desenhaMonstroElementos(monstroEquipe, linhaAtual, nomeMonstroExibido);
+					TeamDescription.desenhaMonstroElementos(monstroEquipe, linhaAtual, nomeMonstroExibido);
 					linhaAtual++;
 					
 					batalhaAtiva.setMonstroMostrado(monstroEquipe);
 				}else{
 					Grapchics.desenhaTTF(nomeMonstroExibido, 0, linhaAtual, Grapchics.BRANCO_CLARO);
-					desenhaMonstroElementos(monstroEquipe, linhaAtual, nomeMonstroExibido);
+					TeamDescription.desenhaMonstroElementos(monstroEquipe, linhaAtual, nomeMonstroExibido);
 					linhaAtual++;
 				}
 			}else{
@@ -130,38 +131,6 @@ public final class BattlePreparation {
 		}
 		
 		Grapchics.atualizarTela();
-	}
-	
-	private void desenhaMonstroElementos(Monsters monstro, int linhaAtual, String nomeMonstro){
-		int tamanhoTexto = nomeMonstro.length();
-		
-		Monsters.Elementos[] elementos = monstro.getElementosAtuaisValores();
-		if (elementos == null || elementos.length == 0) return;
-		
-		Grapchics.desenhaTTF("(", tamanhoTexto+1, linhaAtual, Grapchics.BRANCO_CLARO);
-		
-		int colunaX = tamanhoTexto+2;
-		int tamanhoElementos = 0;
-		
-		for (int i = 0; i < elementos.length; i++){
-			Monsters.Elementos elemento = elementos[i];
-			if (elemento == null) continue;
-
-			String nomeElemento = elemento.getElementoNome();
-			tamanhoElementos += nomeElemento.length();
-			
-			Color corElemento = monstro.getCorDoElemento(elemento.name());
-			
-			Grapchics.desenhaTTF(nomeElemento, colunaX, linhaAtual, corElemento);
-			colunaX += nomeElemento.length();
-			
-			if (i < elementos.length - 1){
-				Grapchics.desenhaTela((char)47, colunaX, linhaAtual, Grapchics.BRANCO_CLARO);
-				colunaX += 1;
-				tamanhoElementos += 1;
-			}
-		}
-		Grapchics.desenhaTTF(")",tamanhoTexto+tamanhoElementos+2,linhaAtual,Grapchics.BRANCO_CLARO);
 	}
 	
 	//===

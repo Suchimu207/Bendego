@@ -109,7 +109,7 @@ public class PlayerCommand implements Command {
 							System.out.println(monstro.getNomeMonstro()+" (ID_Inventário:"+id+")"+
 							" está no nível máximo ("+monstro.getNivelMaximo()+").");
 						}else{
-							monstro.subirNivel(valor);
+							monstro.subirNivel(valor, true);
 							System.out.println(monstro.getNomeMonstro()+" (ID_Inventário:"+id+")"+" subiu para o nível "+monstro.getNivelAtual()+".");
 						}
 					}
@@ -131,7 +131,7 @@ public class PlayerCommand implements Command {
 							System.out.println(monstro.getNomeMonstro()+" (ID_Inventário:"+ m+")"+
 							" está no nível máximo ("+monstro.getNivelMaximo()+").");
 						}else{
-							monstro.subirNivel(valor);
+							monstro.subirNivel(valor, true);
 							System.out.println(monstro.getNomeMonstro()+" (ID_Inventário:"+ m+")"+
 							" subiu para o nível "+monstro.getNivelAtual()+".");
 						}

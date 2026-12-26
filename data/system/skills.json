@@ -2973,7 +2973,7 @@
     "tipo": "OFENSIVA",
     "alvo": "INIMIGO_UNICO",
     "efeitos": [],
-    "poder": 75,
+    "poder": 70,
     "precisaoBase": 90,
     "estamina": 20,
     "recarga": 1
@@ -3006,7 +3006,7 @@
     "alvo": "INIMIGO_UNICO",
     "efeitos": [],
     "poder": 75,
-    "precisaoBase": 90,
+    "precisaoBase": 95,
     "estamina": 30,
     "recarga": 2
   },
@@ -3894,7 +3894,7 @@
     },
 	],
     "poder": 65,
-    "precisaoBase": 100,
+    "precisaoBase": 95,
     "estamina": 60,
     "recarga": 3,
   },
@@ -4261,7 +4261,7 @@
     }
 	],
     "poder": 0,
-    "precisaoBase": 100,
+    "precisaoBase": 0,
     "estamina": 40,
     "recarga": 5
   },
@@ -4612,8 +4612,8 @@
     "efeitos": [
 	{
         "efeito": "HEALING",
-        "alvo": -1,
-        "valor": 25,
+        "alvo": 4,
+        "valor": 20,
         "chance": 0
     },
 	{
@@ -4655,5 +4655,379 @@
     "precisaoBase": 0,
     "estamina": 30,
     "recarga": 2
+  },
+  {
+    "id": 249,
+    "nome": "Force Bloom",
+    "elemento": "NATUREZA",
+    "tipo": "ESPECIAL",
+    "alvo": "INIMIGO_AREA",
+    "efeitos": [
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 4,
+        "chance": 100,
+		"turnos": 1
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": 1,
+        "valor": 8,
+        "chance": 100,
+		"turnos": 3
+    },
+	{
+        "efeito": "REMOVE_NEGATIVE_STATUS",
+        "alvo": 1,
+        "valor": 0,
+        "chance": 0
+    }
+	],
+    "poder": 45,
+    "precisaoBase": 0,
+    "estamina": 0,
+    "recarga": 0
+  },
+  {
+    "id": 250,
+    "nome": "Alpha Declaration",
+    "elemento": "ETER",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_UNICO",
+    "efeitos": [
+	{
+		"efeito": "REMOVE_POSITIVE_STATUS",
+		"alvo": -1,
+		"valor": 0,
+		"chance": 0,
+		"turnos": 0
+    }
+	],
+    "poder": 50,
+    "precisaoBase": 100,
+    "estamina": 30,
+    "recarga": 1
+  },
+  {
+    "id": 251,
+    "nome": "Creo Herbam",
+    "elemento": "ETER",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_UNICO",
+    "efeitos": [
+	{
+        "efeito": "HEALING",
+        "alvo": 4,
+        "valor": 25,
+        "chance": 0
+    },
+	],
+    "poder": 30,
+    "precisaoBase": 100,
+    "estamina": 20,
+    "recarga": 1
+  },
+  {
+    "id": 252,
+    "nome": "Biomass for all",
+    "elemento": "NATUREZA",
+    "tipo": "DEFENSIVA",
+    "alvo": "ALIADO_AREA",
+    "efeitos": [
+	{
+        "efeito": "HEALING",
+        "alvo": -1,
+        "valor": 35,
+        "chance": 0
+    },
+	{
+        "efeito": "REMOVE_DOT",
+        "alvo": -1
+    }
+	],
+    "poder": 0,
+    "precisaoBase": 0,
+    "estamina": 30,
+    "recarga": 2
+  },
+  {
+    "id": 253,
+    "nome": "Muto Herbam",
+    "elemento": "NATUREZA",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_UNICO",
+    "efeitos": [
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 4,
+        "chance": 100,
+		"turnos": 1
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": 4,
+        "valor": 33,
+        "chance": 100,
+		"turnos": 1
+    }
+	],
+    "poder": 35,
+    "precisaoBase": 95,
+    "estamina": 30,
+    "recarga": 1
+  },
+  {
+    "id": 254,
+    "nome": "Royal Dominance",
+    "elemento": "ETER",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_UNICO",
+    "efeitos": [
+	{
+        "efeito": "HEALING",
+        "alvo": 4,
+        "valor": 40,
+        "chance": 0
+    },
+	{
+		"efeito": "REMOVE_POSITIVE_STATUS",
+		"alvo": -1,
+		"valor": 0,
+		"chance": 0,
+		"turnos": 0
+    }
+	],
+    "poder": 70,
+    "precisaoBase": 100,
+    "estamina": 60,
+    "recarga": 1
+  },
+  {
+    "id": 255,
+    "nome": "Magma Carpet",
+    "elemento": "FOGO",
+    "tipo": "ESPECIAL",
+    "alvo": "INIMIGO_AREA",
+    "efeitos": [
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 2,
+        "chance": 100,
+		"turnos": 3
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 14,
+        "chance": 100,
+		"turnos": 3
+    }
+	],
+    "poder": 90,
+    "precisaoBase": 0,
+    "estamina": 0,
+    "recarga": 0
+  },
+  {
+    "id": 256,
+    "nome": "Ignite Ground",
+    "elemento": "ETER",
+    "tipo": "NEUTRO",
+    "alvo": "INIMIGO_AREA",
+    "efeitos": [
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 2,
+        "chance": 100,
+		"turnos": 1
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 14,
+        "chance": 100,
+		"turnos": 3
+    }
+	],
+    "poder": 10,
+    "precisaoBase": 0,
+    "estamina": 25,
+    "recarga": 1
+  },
+  {
+    "id": 257,
+    "nome": "Lava Pool",
+    "elemento": "FOGO",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_AREA",
+    "efeitos": [
+	{
+        "efeito": "CHARGE_ESP",
+        "alvo": 4,
+        "valor": 20,
+        "chance": 0
+    },
+	],
+    "poder": 40,
+    "precisaoBase": 95,
+    "estamina": 30,
+    "recarga": 1
+  },
+  {
+    "id": 258,
+    "nome": "Mars Punch",
+    "elemento": "ETER",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_UNICO",
+    "efeitos": [],
+    "poder": 90,
+    "precisaoBase": 85,
+    "estamina": 25,
+    "recarga": 1
+  },
+  {
+    "id": 259,
+    "nome": "Ruler of Netherworld",
+    "elemento": "ETER",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_AREA",
+    "efeitos": [
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 2,
+        "chance": 100,
+		"turnos": 5
+    }
+	],
+    "poder": 90,
+    "precisaoBase": 95,
+    "estamina": 60,
+    "recarga": 3
+  },
+  {
+    "id": 260,
+    "nome": "Whale",
+    "elemento": "NATUREZA",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_AREA",
+    "efeitos": [
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 4,
+        "chance": 100,
+		"turnos": 1
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 3,
+        "chance": 100,
+		"turnos": 3
+    }
+	],
+    "poder": 10,
+    "precisaoBase": 100,
+    "estamina": 20,
+    "recarga": 3
+  },
+  {
+    "id": 261,
+    "nome": "Tofu",
+    "elemento": "NATUREZA",
+    "tipo": "DEFENSIVA",
+    "alvo": "ALIADO_UNICO",
+    "efeitos": [
+	{
+        "efeito": "RANDOM_BUFF",
+        "alvo": -1,
+        "valor": 2
+    }
+	],
+    "poder": 0,
+    "precisaoBase": 0,
+    "estamina": 20,
+    "recarga": 1
+  },
+  {
+    "id": 262,
+    "nome": "Tofu for all",
+    "elemento": "NATUREZA",
+    "tipo": "DEFENSIVA",
+    "alvo": "ALIADO_AREA",
+    "efeitos": [
+	{
+        "efeito": "RANDOM_BUFF",
+        "alvo": -1,
+        "valor": 1
+    }
+	],
+    "poder": 0,
+    "precisaoBase": 0,
+    "estamina": 30,
+    "recarga": 2
+  },
+  {
+    "id": 263,
+    "nome": "Gorilla",
+    "elemento": "NATUREZA",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_UNICO",
+    "efeitos": [
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 4,
+        "chance": 100,
+		"turnos": 1
+    }
+	],
+    "poder": 40,
+    "precisaoBase": 100,
+    "estamina": 30,
+    "recarga": 1
+  },
+  {
+    "id": 264,
+    "nome": "Snake",
+    "elemento": "NATUREZA",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_UNICO",
+    "efeitos": [
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 1,
+        "chance": 100,
+		"turnos": 5
+    }
+	],
+    "poder": 10,
+    "precisaoBase": 100,
+    "estamina": 25,
+    "recarga": 2
+  },
+  {
+    "id": 265,
+    "nome": "Dance! Dance! Dance!",
+    "elemento": "MAGIA",
+    "tipo": "DEFENSIVA",
+    "alvo": "ALIADO_AREA",
+    "efeitos": [
+	{
+        "efeito": "ACTION_ADVANCE",
+        "alvo": -1,
+        "valor": 50,
+    }
+	],
+    "poder": 0,
+    "precisaoBase": 0,
+    "estamina": 30,
+    "recarga": 1
   }
 ]

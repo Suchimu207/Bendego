@@ -27,6 +27,7 @@ public final class Battle implements GameState{
 		PREPARO("Preparo"),
 		CAMPO("Campo"),
 		CAMPO_DETALHES("Campo_Detalhes"),
+		CAMPO_PAUSADO("Campo_Pausado"),
 		VITORIA("Vitória"),
 		DERROTA("Derrota");
 		
@@ -43,6 +44,7 @@ public final class Battle implements GameState{
 	
 	private SubEstadosBatalha subEstadoAtual;
 	private Monsters[] monstroSlotsAtivos;
+	private int[] energiaEquipeAtiva;
 	private Troop tropaCarregada;
 	
 	private BattlePreparation menu;
@@ -54,17 +56,19 @@ public final class Battle implements GameState{
 	
 	private List<Effects> efeitos;
 	
-	private boolean vitória;
+	private boolean vitória, confirmação;
 	
 	public Battle(Troop tropaCarregada){
 		this.subEstadoAtual = SubEstadosBatalha.PREPARO;
 		this.menu = new BattlePreparation(this);
 		this.turno = new BattleTurn(this);
 		this.monstroSlotsAtivos = new Monsters[3];
+		this.energiaEquipeAtiva = new int[3];
 		this.tropaCarregada = tropaCarregada;
 		
 		this.campoBatalha = null;
 		this.vitória = false;
+		this.confirmação = false;
 	}
 	
 	public Battle(Troop tropaCarregada, List<Effects> efeitos){
@@ -105,6 +109,11 @@ public final class Battle implements GameState{
 					campoBatalha.desenhaDetalhes();
 				}
 				break;
+			case CAMPO_PAUSADO:
+				if (campoBatalha != null){
+					BattlePause.desenhaMenuPause(confirmação);
+				}
+				break;
 			case VITORIA:
 				if (campoBatalha != null){
 					BattleResult.desenhaTelaVitoria(
@@ -135,13 +144,9 @@ public final class Battle implements GameState{
 			case KeyEvent.VK_DOWN: teclaBaixo(); break;
 			
 			case KeyEvent.VK_ENTER: teclaEnter(); break;
-			case KeyEvent.VK_SPACE: 
-			if (subEstadoAtual == SubEstadosBatalha.CAMPO && campoBatalha != null){
-				campoBatalha.ativarEspecial();
-				return;
-			}
-			break;
+			case KeyEvent.VK_SPACE: teclaEspaço(); break;
 			case KeyEvent.VK_SHIFT: teclaShift(); break;
+			case KeyEvent.VK_ESCAPE: teclaEsc(); break;
 			case KeyEvent.VK_E: teclaE(); break;
 			case KeyEvent.VK_Q: teclaQ(); break;
 		}
@@ -183,10 +188,21 @@ public final class Battle implements GameState{
 		if (subEstadoAtual == SubEstadosBatalha.PREPARO){
 			alternarMonstroSlotsAtivos();
 		}
+		
 		if (subEstadoAtual == SubEstadosBatalha.CAMPO){
 			if (campoBatalha != null){
 				campoBatalha.selecionarComandoBatalha();
 			}
+		}
+		if (subEstadoAtual == SubEstadosBatalha.CAMPO_PAUSADO){
+			if (campoBatalha != null) confirmação = false; subEstadoAtual = SubEstadosBatalha.CAMPO;
+		}
+		
+	}
+	
+	private void teclaEspaço(){
+		if (subEstadoAtual == SubEstadosBatalha.CAMPO && campoBatalha != null){
+			campoBatalha.ativarEspecial();
 		}
 	}
 	
@@ -195,6 +211,28 @@ public final class Battle implements GameState{
 			if (campoBatalha != null){
 				campoBatalha.recarregarEnergiaUsuário();
 			}
+		}else if (subEstadoAtual == SubEstadosBatalha.CAMPO_PAUSADO && campoBatalha != null){
+			manterEnergiaOriginal(this.monstroSlotsAtivos);
+			campoBatalha = new BattleField(this, this.monstroSlotsAtivos, this.tropaCarregada, this.efeitos, this.turno);
+			confirmação = false;
+			subEstadoAtual = SubEstadosBatalha.CAMPO;
+		}
+	}
+	
+	private void teclaEsc(){
+		if (campoBatalha == null) return;
+		
+		if (subEstadoAtual == SubEstadosBatalha.CAMPO){
+			subEstadoAtual = SubEstadosBatalha.CAMPO_PAUSADO;
+		}else if (subEstadoAtual == SubEstadosBatalha.CAMPO_PAUSADO){
+			if (!confirmação){
+				confirmação = true; 
+				return;
+			}
+			
+			campoBatalha = null;
+			confirmação = false;
+			subEstadoAtual = SubEstadosBatalha.DERROTA;
 		}
 	}
 	
@@ -224,6 +262,7 @@ public final class Battle implements GameState{
 	private void teclaQ(){
 		if (subEstadoAtual == SubEstadosBatalha.PREPARO){
 			if (isEquipeSetada() && tropaCarregada != null){
+				registrarEnergiaOriginal(this.monstroSlotsAtivos);
 				campoBatalha = new BattleField(this, this.monstroSlotsAtivos, this.tropaCarregada, this.efeitos, this.turno);
 				subEstadoAtual = SubEstadosBatalha.CAMPO;
 			}
@@ -232,7 +271,7 @@ public final class Battle implements GameState{
 			if (campoBatalha != null){
 				if (campoBatalha.isSelecionarAlvo()){
 					Audio.tocarSom("Cancel", 0.3f);
-					campoBatalha.setSelecionarAlvo(false);
+					campoBatalha.limparAlvos(false);
 				}
 			}
 		}
@@ -270,6 +309,24 @@ public final class Battle implements GameState{
 	}
 	
 	// ==================== MÉTODOS AUXILIARES ====================
+	
+	private void registrarEnergiaOriginal(Monsters[] aliados){
+		if (aliados == null || aliados.length <= 0) return;
+		
+		for (int i = 0; i <= aliados.length-1; i++){
+			if (aliados[i] == null) continue;
+			energiaEquipeAtiva[i] = aliados[i].getBarraEspecialAtual();
+		}
+	}
+	
+	private void manterEnergiaOriginal(Monsters[] aliados){
+		if (aliados == null || aliados.length <= 0) return;
+		
+		for (int i = 0; i <= aliados.length-1; i++){
+			if (aliados[i] == null) continue;
+			aliados[i].setBarraEspecialAtual(energiaEquipeAtiva[i]);
+		}
+	}
 	
 	private void reordenarMonstroSlotsAtivos(){
 		int writeIndex = 0;
@@ -337,10 +394,17 @@ public final class Battle implements GameState{
 	}
 	
 	public boolean verificarVitória(){
+		if (campoBatalha == null) return false;
+		
 		if (campoBatalha != null){
 			this.vitória = campoBatalha.isVitóriaBatalha();
 		}
 		return this.vitória;
+	}
+	
+	public boolean todosAliadosVivos(){
+		if (campoBatalha == null) return false;
+		return campoBatalha.todosAliadosVivos();
 	}
 	
 	public boolean foiIniciada(){
