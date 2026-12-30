@@ -125,6 +125,10 @@ public final class BattleTurn {
 		return unidadeJogadorAtual;
 	}
 	
+	public Monsters getUnidadeAtualMonstro(){
+		return unidadeAtual.getMonstro();
+	}
+	
 	public BattleUnit getUnidadePorMonstro(Monsters monstro){
 		for (BattleUnit unidade : unidades){
 			if (unidade.getMonstro() == monstro){

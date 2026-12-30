@@ -13,7 +13,7 @@ public class EffectsHealing implements EffectsStrategy {
     @Override
     public void aplicar(Monsters usuario, Monsters alvo, Skills habilidade, Effects efeito, BattleTurn turno){
         if (alvo == null || usuario == null || efeito == null) return;
-        
+    	
         int curaPorcentagem = efeito.getValor();
 		if (curaPorcentagem <= 0) return;
 		
@@ -23,7 +23,7 @@ public class EffectsHealing implements EffectsStrategy {
 		
 		int curaRealizada = (int) Math.ceil(vidaAtual * (curaPorcentagem / 100.0));
 		
-		alvo.setVidaAtualCombate(Math.min(vidaAtual, vidaAtualCombate+curaRealizada));
+		alvo.ganharVida(curaRealizada);
     }
     
     @Override

@@ -41,7 +41,8 @@ public final class Terminal implements KeyListener {
 		setarJanela();
 	}
 	
-	public static void mudarEstado(GameState novoEstado){		
+	public static void mudarEstado(GameState novoEstado){
+		Grapchics.limpaArtefatos();
         Grapchics.limpaTela();
 		Input.resetarCursor();
         estadoAtual = novoEstado;

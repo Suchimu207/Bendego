@@ -130,14 +130,15 @@ public class AssemblyMode implements GameState{
 	private void teclaEnter(){
 		if (this.batalhaAtual != null) return;
 
-		if (subEstadoAtual == null){
+		if (subEstadoAtual == null){			
 			if (Input.getCursorY() == 1){
 				this.dificuldade = false;
 			}
 			if (Input.getCursorY() == 2){
 				this.dificuldade = true;
-			}				
+			}
 			
+			Grapchics.limpaArtefatos();
 			Troop tropaDesafio = gerarTropaDesafio(this.dificuldade);
 			
 			if (tropaDesafio != null){
@@ -159,6 +160,7 @@ public class AssemblyMode implements GameState{
 	
 	private void teclaInventário(){
 		if (subEstadoAtual == null){
+			Grapchics.limpaArtefatos();
 			Terminal.setEstadoAnterior(this);
 			Terminal.mudarEstado(new Inventory());
 		}

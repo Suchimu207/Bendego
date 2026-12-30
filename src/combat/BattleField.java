@@ -606,6 +606,13 @@ public final class BattleField {
             }
             break;
 			
+			case USUARIO:
+			monstroSelecionado = turno.getUnidadeJogadorAtual().getMonstro();
+			if (monstroSelecionado == null || monstroSelecionado.getVidaAtualCombate() <= 0) return;
+			
+			monstrosAlvos.add(monstroSelecionado);
+			break;
+			
 			case CAMPO:
             for (int i = 0; i < posiçõesInimigosX.size(); i++){
 				Grapchics.desenhaTela((char) 25, posiçõesInimigosX.get(i)+2, 
@@ -651,7 +658,8 @@ public final class BattleField {
 						skillSelecionada = null;
 					}else skillSelecionada = skillCarregada;
 					
-					Grapchics.desenhaTTF(habilidadeTexto, 4,linhaAtual++, Grapchics.AMARELO_CLARO);	
+					Grapchics.desenhaTela(">>", 3,linhaAtual, Grapchics.BRANCO_CLARO);
+					Grapchics.desenhaTTF(habilidadeTexto, 6,linhaAtual++, Grapchics.AMARELO_CLARO);	
 				}else{
 					Grapchics.desenhaTTF((i+1)+": ",0,linhaAtual, Grapchics.PRETO_CLARO);
 					habilidadeTexto += skillCarregada.getNomeHabilidade();
@@ -695,7 +703,12 @@ public final class BattleField {
 		boolean especialDisponivel = monstro.isEspecialCarregado();
 		
 		if (especialDisponivel){
-			Grapchics.desenhaTTF(">>"+habilidade.getNomeHabilidade()+"<<",0,linhaAtual++, habilidade.getCorHabilidade());
+			int tamanhoEspecial = habilidade.getNomeHabilidade().length();
+			
+			Grapchics.desenhaTela(">>", 0, linhaAtual, Grapchics.BRANCO_CLARO);
+			Grapchics.desenhaTTF(habilidade.getNomeHabilidade(),2,linhaAtual, habilidade.getCorHabilidade());
+			Grapchics.desenhaTela("<<", tamanhoEspecial+2, linhaAtual++, Grapchics.BRANCO_CLARO);
+			
 			skillEspecial = habilidade;
 			especialAtivo = true;
 		}else{

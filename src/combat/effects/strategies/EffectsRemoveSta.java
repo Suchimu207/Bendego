@@ -18,11 +18,10 @@ public class EffectsRemoveSta implements EffectsStrategy {
 		if (remoçãoPorcentagem <= 0) return;
 		
 		int estaminaAtual = alvo.getEstaminaAtual();
-		int estaminaAtualCombate = alvo.getEstaminaAtualCombate();
 		
 		int remoçãoRealizada = (int) Math.ceil(estaminaAtual * (remoçãoPorcentagem / 100.0));
 		
-		alvo.setEstaminaAtualCombate(Math.max(0, estaminaAtualCombate-remoçãoRealizada));
+		alvo.perderEstamina(remoçãoRealizada);
     }
     
     @Override

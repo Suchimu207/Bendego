@@ -15,6 +15,7 @@ public final class EffectsManager {
 		efeitos.put("APPLY_STATUS", new EffectsApplyStatus());
 		efeitos.put("APPLY_SHIELD", new EffectsApplyShield());
 		efeitos.put("REMOVE_STA", new EffectsRemoveSta());
+		efeitos.put("DRAIN_STA", new EffectsDrainSta());
 		efeitos.put("REMOVE_NEGATIVE_STATUS", new EffectsRemoveNegativeStatus());
 		efeitos.put("REMOVE_POSITIVE_STATUS", new EffectsRemovePositiveStatus());
 		efeitos.put("ACTION_ADVANCE", new EffectsActionAdvance());

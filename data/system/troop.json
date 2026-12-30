@@ -109,15 +109,28 @@
     "inimigos": [
 	  {
         "idMonstro": 6,
-        "nivel": 4
+        "nivel": 4,
+		"habilidades": [
+			{ "id": 50},
+			{ "id": 29}
+		]
       },
 	  {
         "idMonstro": 23,
-        "nivel": 5
+        "nivel": 5,
+		"habilidades": [
+			{ "id": 149},
+			{ "id": 41},
+			{ "id": 59}
+		]
       },
 	  {
         "idMonstro": 7,
-        "nivel": 4
+        "nivel": 4,
+		"habilidades": [
+			{ "id": 62},
+			{ "id": 63}
+		]
       }
     ],
     "exp": 300,

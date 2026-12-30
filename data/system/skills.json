@@ -5029,5 +5029,205 @@
     "precisaoBase": 0,
     "estamina": 30,
     "recarga": 1
+  },
+  {
+    "id": 266,
+    "nome": "You Need to Stop",
+    "elemento": "TROVAO",
+    "tipo": "ESPECIAL",
+    "alvo": "INIMIGO_AREA",
+    "efeitos": [
+	{
+        "efeito": "DRAIN_STA",
+        "alvo": -1,
+        "valor": 100
+    }
+	],
+    "poder": 70,
+    "precisaoBase": 0,
+    "estamina": 0,
+    "recarga": 0
+  },
+  {
+    "id": 267,
+    "nome": "Did ya miss me?",
+    "elemento": "TROVAO",
+    "tipo": "DEFENSIVA",
+    "alvo": "USUARIO",
+    "efeitos": [
+	{
+        "efeito": "REMOVE_DOT",
+        "alvo": 4
+    },
+	{
+        "efeito": "ACTION_ADVANCE",
+        "alvo": 4,
+        "valor": 100,
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": 4,
+        "valor": 13,
+        "chance": 100,
+		"turnos": 5
+    }
+	],
+    "poder": 0,
+    "precisaoBase": 0,
+    "estamina": 10,
+    "recarga": 2
+  },
+  {
+    "id": 268,
+    "nome": "Feeling indestructible",
+    "elemento": "TROVAO",
+    "tipo": "DEFENSIVA",
+    "alvo": "USUARIO",
+    "efeitos": [
+	{
+        "efeito": "ACTION_ADVANCE",
+        "alvo": 4,
+        "valor": 100,
+    },
+	{
+        "efeito": "HEALING",
+        "alvo": 4,
+        "valor": 50,
+        "chance": 0
+    }
+	],
+    "poder": 0,
+    "precisaoBase": 0,
+    "estamina": 60,
+    "recarga": 2
+  },
+  {
+    "id": 269,
+    "nome": "Electricity Bomb",
+    "elemento": "TROVAO",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_AREA",
+    "efeitos": [],
+    "poder": 50,
+    "precisaoBase": 95,
+    "estamina": 60,
+    "recarga": 1
+  },
+  {
+    "id": 270,
+    "nome": "Tesla Power",
+    "elemento": "TROVAO",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_AREA",
+    "efeitos": [
+	{
+        "efeito": "DRAIN_STA",
+        "alvo": -1,
+        "valor": 15
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 38,
+        "chance": 100,
+		"turnos": 3
+    }
+	],
+    "poder": 10,
+    "precisaoBase": 95,
+    "estamina": 25,
+    "recarga": 1
+  },
+  {
+    "id": 271,
+    "nome": "Electrical Power",
+    "elemento": "TROVAO",
+    "tipo": "DEFENSIVA",
+    "alvo": "ALIADO_AREA",
+    "efeitos": [
+	{
+		"efeito": "GAIN_STA",
+		"alvo": -1,
+		"valor": 25
+    },
+	{
+        "efeito": "APPLY_STATUS",
+        "alvo": -1,
+        "valor": 13,
+        "chance": 100,
+		"turnos": 3
+    }
+	],
+    "poder": 0,
+    "precisaoBase": 0,
+    "estamina": 25,
+    "recarga": 2
+  },
+  {
+    "id": 272,
+    "nome": "Electrical Surge",
+    "elemento": "TROVAO",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_UNICO",
+    "efeitos": [],
+    "poder": 90,
+    "precisaoBase": 100,
+    "estamina": 140,
+    "recarga": 1
+  },
+  {
+    "id": 273,
+    "nome": "Energy Drain",
+    "elemento": "TROVAO",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_UNICO",
+    "efeitos": [
+	{
+        "efeito": "DRAIN_STA",
+        "alvo": -1,
+        "valor": 50
+    }
+	],
+    "poder": 10,
+    "precisaoBase": 95,
+    "estamina": 50,
+    "recarga": 1
+  },
+  {
+    "id": 274,
+    "nome": "The Favorite Alien",
+    "elemento": "TROVAO",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_UNICO",
+    "efeitos": [
+	{
+        "efeito": "DRAIN_STA",
+        "alvo": -1,
+        "valor": 100
+    }
+	],
+    "poder": 10,
+    "precisaoBase": 95,
+    "estamina": 60,
+    "recarga": 3
+  },
+  {
+    "id": 275,
+    "nome": "Let's thunder",
+    "elemento": "TROVAO",
+    "tipo": "OFENSIVA",
+    "alvo": "INIMIGO_AREA",
+    "efeitos": [
+	{
+        "efeito": "CHARGE_ESP",
+        "alvo": 4,
+        "valor": 50,
+        "chance": 0
+    },
+	],
+    "poder": 25,
+    "precisaoBase": 95,
+    "estamina": 60,
+    "recarga": 1
   }
 ]

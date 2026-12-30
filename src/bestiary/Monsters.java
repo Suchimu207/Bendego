@@ -584,7 +584,9 @@ public class Monsters {
 		if (regen <= 0) return;
 		
 		int estaminaMaxima = this.getEstaminaAtual();
-		int estaminaRegen = Math.min(estaminaMaxima, this.getEstaminaAtualCombate()+regen);
+		int estaminaAtualCombate = this.getEstaminaAtualCombate();
+		
+		int estaminaRegen = Math.min(estaminaMaxima, estaminaAtualCombate+regen);
 		
 		this.setEstaminaAtualCombate(estaminaRegen);
 	}

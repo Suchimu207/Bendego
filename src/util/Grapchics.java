@@ -216,11 +216,22 @@ public final class Grapchics {
 	public static void limpaTela(){
 		int camadaOriginal = tela.getActiveLayer();
 		int numLayers = tela.getNumLayers();
+		
 		for (int i = 0; i < numLayers; i++){
 			tela.setActiveLayer(i);
 			tela.clear();
 		}
 		tela.setActiveLayer(camadaOriginal); 
+		tela.clear();
+	}
+	
+	public static void limpaArtefatos(){
+		for (int j = 0; j < TILE_SIZE_X; j++){
+			for (int q = 0; q < TILE_SIZE_Y; q++){
+				tela.write(" ", j, q, Grapchics.PRETO);
+			}
+		}
+		tela.repaint();
 		tela.clear();
 	}
 	
@@ -267,10 +278,10 @@ public final class Grapchics {
 	public static void setFontePadrao(Font fonte){
 		fontePadrão = fonte;
 	}
-		
+	
 	public static void setFonteItalico(Font fonte){
 		fonteItálico = fonte;
 	}
-		
+	
 	//===
 }

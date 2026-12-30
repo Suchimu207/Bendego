@@ -258,7 +258,8 @@ public final class InventoryScreen {
             if (skill != null){
                 if (cursorY == linha){
                     Grapchics.desenhaTTF((i + 1) + ": ", 0, linha, Grapchics.BRANCO_CLARO);
-                    Grapchics.desenhaTTF(skill.getNomeHabilidade(), 4, linha++, Grapchics.AMARELO_CLARO);
+					Grapchics.desenhaTela(">>", 3, linha, Grapchics.BRANCO_CLARO);
+                    Grapchics.desenhaTTF(skill.getNomeHabilidade(), 6, linha++, skill.getCorHabilidade());
                     habilidadeFocada = skill;
                 }else{
                     Grapchics.desenhaTTF((i + 1) + ": ", 0, linha, Grapchics.BRANCO_CLARO);
@@ -288,7 +289,8 @@ public final class InventoryScreen {
                 if (!skill.isTipoEspecial(skill.getTipoHabilidade()) && !monstroCarregado.isHabilidadeAtiva(skill)){
                     if (monstroCarregado.getNivelAtual() >= skill.getNivelNecessario()){
                         if (cursorY == linha){
-                            Grapchics.desenhaTTF(skill.getNomeHabilidade() + " (Nv" + skill.getNivelNecessario() + ")", 1, linha++, Grapchics.AMARELO_CLARO);
+							Grapchics.desenhaTela(">>", 0, linha, Grapchics.BRANCO_CLARO);
+                            Grapchics.desenhaTTF(skill.getNomeHabilidade() + " (Nv" + skill.getNivelNecessario() + ")", 3, linha++, Grapchics.AMARELO_CLARO);
                             habilidadeFocada = skill;
                         }else{
                             Grapchics.desenhaTTF(skill.getNomeHabilidade(), 0, linha, skill.getCorHabilidade());
@@ -314,7 +316,8 @@ public final class InventoryScreen {
             Grapchics.desenhaTTF("Especial:", 0, linha++, Grapchics.BRANCO_CLARO);
             Grapchics.desenhaTela("____________________", 0, linha++, Grapchics.PRETO_CLARO);
             if (cursorY == linha){
-                Grapchics.desenhaTTF(especial.getNomeHabilidade(), 1, linha++, Grapchics.AMARELO_CLARO);
+				Grapchics.desenhaTela(">>", 0, linha, Grapchics.BRANCO_CLARO);
+                Grapchics.desenhaTTF(especial.getNomeHabilidade(), 3, linha++, especial.getCorHabilidade());
                 habilidadeFocada = especial;
             }else{
                 Grapchics.desenhaTTF(especial.getNomeHabilidade(), 0, linha++, especial.getCorHabilidade());
